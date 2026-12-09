@@ -207,8 +207,22 @@ table.kmap td button.sel{outline:3px solid var(--pu);outline-offset:-3px}
   svg.gs{width:78px;height:44px}
 }
 </style>
+<style>
+/* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션·발문·퀴즈 글자에 그 장의 빈칸 답이 있으면 빈칸을 다 열 때까지 흐리게 가린다.
+   재료기호 마스터와 같은 방식. 빈칸(.bp-bl)이 하나라도 닫혀 있으면 흐림 — 열리는 대로 CSS 가 알아서 걷는다. 크게 보기 창(#bp-zin)도 같다. */
+.gi-vw{position:relative}
+.gi-veil{transition:filter .35s,opacity .35s}
+span.gi-veil{display:inline-block}
+#bp-in:has(.bp-bl:not(.on)) .gi-veil,#bp-zin:has(.bp-bl:not(.on)) .gi-veil{filter:blur(9px) grayscale(.3);opacity:.75}
+.gi-vw::after{content:"🔒 빈칸을 다 열면 그림이 보여요";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:12px;padding:.35em .9em;font-size:clamp(12px,1.1vw,20px);font-weight:700;white-space:nowrap;pointer-events:none;display:none}
+#bp-in:has(.bp-bl:not(.on)) .gi-vw::after,#bp-zin:has(.bp-bl:not(.on)) .gi-vw::after{display:block}
+/* 발문·퀴즈 글이 빈칸 답을 말하면 퀴즈 통째로(문제·보기·해설) 흐림 — 보기 하나만 흐리면 그게 정답 힌트가 된다 */
+.gi-qlock{display:none;font-size:.78em;font-weight:700;background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:10px;padding:.05em .6em;margin-right:.45em;vertical-align:middle}
+#bp-in:has(.bp-bl:not(.on)) .gi-qlock,#bp-zin:has(.bp-bl:not(.on)) .gi-qlock{display:inline-block}
+.ps-root .gi-qlock{display:none!important}
+</style>
 </head>
-<body data-build="ac0d0bb8">
+<body data-build="a3cdf73c">
 
 <!-- 게이트 기호 — 직접 그린 SVG (외부 이미지는 언젠가 깨집니다) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -408,6 +422,30 @@ function openBoardPro(){
     alert('수업 슬라이드를 불러오지 못했습니다. 잠금을 먼저 풀어 주세요.'); return;
   }
   const units = [...new Set(SLIDES.map(s=>s.u))];
+  /* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션·발문·퀴즈 글자에 그 장 빈칸({{답}})이 있으면 흐림으로 감싼다.
+     띄어쓰기·기호·그림의 ? 이름표는 빼고 견준다(판정기와 같은 기준). 빈칸을 다 열면 CSS 가 걷는다. */
+  (function(){
+    var norm=function(x){ return String(x).replace(/<[^>]+>/g," ").replace(/&[a-z#0-9]+;/gi," ").replace(/[\s·,()\[\]~\-–—→\/:.「」『』'"“”‘’!?]+/g,""); };
+    var leak=function(txt,pts){
+      var T=norm(txt), re=/\{\{([^}]+)\}\}/g, m, all=(pts||[]).join(" ");
+      while((m=re.exec(all))){ var A=norm(m[1]); if(A && T.indexOf(A)>=0) return true; }
+      return false;
+    };
+    var QLOCK=function(w){ return '<span class="gi-qlock">🔒 빈칸을 다 열면 '+w+'가 보여요</span>'; };
+    var VW=function(x){ return '<span class="gi-veil">'+x+'</span>'; };
+    (SLIDES||[]).forEach(function(s){
+      if(!s || s._gv) return; s._gv=1;
+      var lk=function(t){ return t!=null && t!=='' && leak(t,s.pts); };
+      if(s.svg && lk(s.svg)) s.svg='<div class="gi-vw"><div class="gi-veil">'+s.svg+'</div></div>';
+      try{ if(lk(slFig(s))) s._fv=1; }catch(e){}
+      if(s.cap && lk(s.cap)) s.cap=VW(s.cap);
+      if(lk(s.ask)) s.ask=QLOCK('발문')+VW(s.ask);
+      if(s.ansq && (lk(s.ansq) || (s.anso||[]).some(lk) || lk(s.anse))){
+        s.ansq=QLOCK('퀴즈')+VW(s.ansq); s.anso=(s.anso||[]).map(VW); if(s.anse) s.anse=VW(s.anse);
+      } else if(!s.ansq && lk(s.anse)) s.anse=VW(s.anse);
+    });
+  })();
+
   const menu = units.map(u=>{
     const list = SLIDES.filter(s=>s.u===u);
     return { icon:'🔌', title:u, desc:'슬라이드 '+list.length+'장 · '+list[0].t,
@@ -424,7 +462,10 @@ function openBoardPro(){
     sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 열며 진행하고, 화면 어디든 손이나 펜으로 바로 판서할 수 있습니다.<br>'
       + '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다.',
     menu: menu,
-    fig: slFig
+    fig: function(s){
+      const h = slFig(s);
+      return (h && s._fv) ? '<div class="gi-vw"><div class="gi-veil">'+h+'</div></div>' : h;   /* 정답 유출 막기(12-09) */
+    }
   });
 }
 
