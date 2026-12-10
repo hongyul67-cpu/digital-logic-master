@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>복합 회로의 출력 예측과 수정 · 디지털 논리 회로</title><style>:root{--accent:#195581}:root{--ink:#172d36;--line:#b4c4c8}*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:1rem/1.65 "맑은 고딕",system-ui,sans-serif}main{max-width:54rem;margin:auto;padding:1rem}header,section{border:1px solid var(--line);border-radius:.8rem;background:white;padding:clamp(1rem,3vw,1.7rem);margin-bottom:1rem}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(1.6rem,4vw,2.4rem)}h2{font-size:1.4rem}h3{font-size:1.08rem}a{color:var(--accent)}nav,.controls,.student{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}nav a,button{font:inherit;font-weight:650;background:white;color:var(--accent);border:1px solid var(--accent);border-radius:.45rem;padding:.4rem .7rem;cursor:pointer}button[type=submit]{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:default}.slide,.source{background:#f0f5f5;padding:1rem;margin:.55rem 0 1rem;border-left:4px solid var(--accent)}.source p:last-child{margin-bottom:0}table{border-collapse:collapse;width:100%;margin:.3rem 0 .6rem}td,th{border:1px solid var(--line);padding:.18rem .4rem;text-align:left}caption{text-align:left;font-size:.88em}.student label{flex:1 1 6rem;min-width:0}label{display:block;font-weight:bold;margin:.6rem 0}label small{display:block;font-weight:normal}input,textarea{width:100%;max-width:100%;font:inherit;padding:.42rem;border:1px solid #80959a;border-radius:.35rem}textarea{display:block;min-height:4rem;resize:vertical}.paper{display:none}.sheet-list{padding-left:1.55rem}.sheet-list li{margin:.45rem 0}.course{font-weight:bold;color:var(--accent)}@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:white;font-size:9.5pt;line-height:1.3}main{padding:0}header,#slides,#assignment,button,.screen{display:none!important}#worksheet{border:0;margin:0;padding:0}.paper{display:block}.source{padding:2.5mm;margin:2mm 0 3mm;border:1px solid #8f9fa2}.source h3{font-size:10pt}h2{font-size:16pt}.sheet-list{margin:2mm 0}.sheet-list li{margin:1mm 0;break-inside:avoid}.sheet-list li:after{content:'';display:block;height:10mm;border-bottom:1px solid #819293}.source p{margin:1mm 0}td,th{padding:1mm}h3{margin:1mm 0}}
+#filled{display:none}@media print{body.filled-mode #worksheet{display:none}body.filled-mode #filled{display:block;border:0;padding:0}#filled dl{margin:0}#filled dt{font-weight:bold;color:var(--accent);border-bottom:1px solid #aaa;margin-top:2mm}#filled dd{margin:.8mm 0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}#filled p{margin-bottom:2mm}}#experiment .bench{border:1px solid var(--line);padding:.8rem;margin-top:.7rem;background:#f0f5f8}#experiment select{font:inherit;padding:.4rem}button[aria-pressed=true]{background:#174d73;color:white}#experiment output{display:block;font-weight:bold;margin:.5rem 0}#experiment input{max-width:10rem}.grid-cells td,.grid-cells th{text-align:center}.grid-cells td{min-width:2rem}.grid-cells caption{margin:.5rem 0}.worksheet-lines li:after{height:8mm}@media print{#experiment{display:none!important}.grid-cells td{height:7mm}.sheet-list li:after{height:7mm}}.trace-route{display:grid;gap:.4rem;background:#eff5f8;padding:.8rem;border-left:4px solid var(--accent)}.trace-route b{color:var(--accent)}.grid-cells .diff{font-weight:bold;color:#8d410e}.bench input{max-width:6rem!important}#experiment fieldset{min-width:0;margin:1rem 0;padding:1rem;border:1px solid var(--line)}#experiment legend{font-weight:bold}#experiment table{table-layout:fixed}#experiment td,#experiment th{overflow-wrap:anywhere}.small-note{font-size:.91rem}.sheet-list li:after{height:7mm}</style></head>
+
+
+
+<body><main><header><a href="index.html">디지털논리회로 홈</a>　<a href="gate-switch.html">1~2차시 스위치 진리표</a><p class="course">디지털 논리 회로 · 기존 3~5차시 · 학기 6~10주</p><h1>복합 회로의 출력을 예측하고 수정하기</h1><p>포장 작업대의 두 감지 신호를 게이트 두 개에 통과시키세요. 중간선 M과 최종 표시등 Y를 비교해 어느 단계에서 예상이 달라졌는지 찾습니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#experiment">단계별 실험</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header><section id="slides"><h2>설명 슬라이드</h2>
+<article class="slide"><h3>3차시 · 중간선 M에 이름 붙이기</h3><p>두 상자 감지 신호 A와 B는 감지되면 1입니다. 회로 P는 A의 반대 신호와 B를 함께 확인합니다. 첫 게이트 G1의 출구에 M, 둘째 G2의 출구에 Y라고 쓰세요. M은 한 게이트의 출력이면서 다음 게이트의 입력입니다.</p></article>
+<article class="slide"><h3>3차시 · 예상값을 두 칸에 나눠 쓰기</h3><p>NOT는 입력을 뒤집고 AND는 두 입력이 모두 1일 때만 1입니다. 예를 들어 P에 A=0, B=0을 넣으면 NOT를 지난 M은 1이고, M=1과 B=0을 받은 AND의 Y는 0입니다. 나머지 세 입력에서도 먼저 M, 다음에 Y를 예상하세요.</p></article>
+<article class="slide"><h3>4차시 · 한 단계씩 실행하기</h3><p>지금 선택한 입력에서 G1부터 실행해 M만 확인하세요. 예상과 다르면 그 선을 표시합니다. G2까지 실행하면 최종 Y도 확인할 수 있습니다. 입력을 바꿀 때마다 같은 방식으로 네 행을 채우세요.</p></article>
+<article class="slide"><h3>4차시 · 같은 출력의 경로 비교하기</h3><p>회로 Q는 A와 B가 먼저 AND로 만나고, 그 M을 NOT로 뒤집습니다. 같은 입력을 P와 Q에 넣으세요. 마지막 불빛만 보면 같지만 중간선이 다른 행을 골라, 조원에게 두 게이트의 순서를 설명하세요.</p></article>
+<article class="slide"><h3>5차시 · 사라진 반전 표시 복원하기</h3><p>P를 옮겨 그린 정비 도면에서 반전 표시 하나가 빠졌습니다. 같은 입력에서 정본과 복사본의 M부터 비교하세요. Y가 같아도 중간선에서 오류가 드러날 수 있습니다. 표시를 한 곳에 복원하고 M과 Y를 다시 읽어 처음 어긋난 게이트를 설명하세요.</p></article>
+<div class="controls"><button type="button" id="previous">이전 장</button><span id="position" aria-live="polite"></span><button type="button" id="next">다음 장</button></div></section>
+<section id="experiment"><h2>단계별 실험</h2><div class="trace-route"><div><b>회로 P</b>　G1은 A → NOT → M　|　G2는 M과 B → AND → Y</div><div><b>회로 Q</b>　G1은 A와 B → AND → M　|　G2는 M → NOT → Y</div></div>
+<fieldset class="bench"><legend>1. 입력을 고르고 선을 따라 실행하기</legend><div class="controls"><label for="network">회로 <select id="network"><option>P</option><option>Q</option></select></label><label for="bits">입력 AB <select id="bits"><option>00</option><option>01</option><option>10</option><option>11</option></select></label></div>
+<label for="guess">P의 첫 예상 MY<small>예상한 중간선 M과 출력 Y를 0·1 두 자리로 적으세요. G1을 실행하면 이 행의 첫 예상이 고정됩니다.</small></label><input id="guess" maxlength="2" inputmode="numeric" pattern="[01]{2}" autocomplete="off">
+<div class="controls"><button type="button" id="step1">G1 실행 · M 읽기</button><button type="button" id="step2">G2 실행 · Y 기록</button></div><output id="traceout" aria-live="polite"></output></fieldset>
+<table class="grid-cells"><caption>MY 순서의 두 자리 기록 · 대시는 아직 실행하지 않은 행</caption><thead><tr><th>AB</th><th>P 첫 예상</th><th>P 실행</th><th>첫 차이</th><th>Q 실행</th></tr></thead><tbody id="log"></tbody></table>
+<fieldset class="bench"><legend>2. 정비 도면의 반전 표시 복원하기</legend><p>정비 도면은 P에서 반전 표시가 빠져 G1이 A를 그대로 M에 보내고, G2는 M과 B를 AND로 묶습니다. 정본 P와 같은 입력에서 비교한 뒤 표시를 한 곳에 복원하세요.</p><div class="controls"><label for="repairbits">재시험 입력 AB <select id="repairbits"><option>00</option><option>01</option><option>10</option><option>11</option></select></label><button type="button" id="before">정비 도면 시험</button></div><output id="original" aria-live="polite"></output>
+<label for="place">반전을 추가할 위치 <select id="place"><option value="">선택</option><option value="G1">G1 출력 M</option><option value="G2">G2 출력 Y</option></select></label><button type="button" id="retest">복원 후 재시험</button><output id="repaired" aria-live="polite"></output></fieldset></section>
+<section id="worksheet"><p class="course">디지털 논리 회로 · 3~5차시</p><h2>예측·실행 비교 논리도</h2><p class="paper">반 ______ 번호 ______ 이름 __________</p>
+<p><b>P</b>　A → G1(NOT) → M,　M·B → G2(AND) → Y<br><b>Q</b>　A·B → G1(AND) → M,　M → G2(NOT) → Y</p><p>각 칸에는 중간선 M과 최종 출력 Y를 순서대로 쓰세요. 첫 차이는 M·Y·일치 중 하나로 기록합니다.</p>
+<table class="grid-cells"><caption>같은 입력에서 두 회로 비교</caption><thead><tr><th>입력 AB</th><th>P 첫 예상 MY</th><th>P 실행 MY</th><th>첫 차이</th><th>Q 실행 MY</th></tr></thead><tbody>
+<tr><th>00</th><td></td><td></td><td></td><td></td></tr>
+<tr><th>01</th><td></td><td></td><td></td><td></td></tr>
+<tr><th>10</th><td></td><td></td><td></td><td></td></tr>
+<tr><th>11</th><td></td><td></td><td></td><td></td></tr>
+</tbody></table><p><b>반전 누락 도면</b>　G1은 A를 그대로 M에 보내고 G2는 M과 B를 AND로 묶습니다. 재시험할 입력 AB _______, 복원할 곳 _______. 같은 입력에서 수정 전 MY _______, 수정 후 MY _______, 정본 P의 MY _______.</p><ol class="sheet-list">
+<li><b>입력에서 출력까지</b>　회로 P에서 G1의 입력과 출력, G2의 두 입력과 출력을 A·B·M·Y 이름으로 설명하세요. 예상과 실행이 다르면 처음 다른 선을, 모두 같으면 검산한 행을 쓰세요.</li>
+<li><b>회로 P·Q의 경로 비교</b>　같은 입력에서 Y는 같지만 M이 달랐던 행 하나를 고르세요. 두 회로의 M과 Y, 게이트 순서를 적으세요.</li>
+<li><b>반전 누락과 수정 근거</b>　복사 도면에서 처음 어긋난 게이트를 짚으세요. 선택한 같은 입력의 수정 전·후 M과 Y를 써서 정본과 다시 비교하세요.</li>
+</ol><button type="button" id="print">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제</h2><p>P의 네 행, Q에서 Y는 같고 M은 다른 비교 행 한 개 이상, 반전 복원 시험 한 건을 기록하세요. 첫 예상·실행 기록과 아래 설명이 함께 저장됩니다.</p><form id="answer-form" data-tool="circuittrace" data-task="디지털 논리 회로 3~5차시 · 예측·실행 비교 논리도"><div class="student"><label>반<input required name="cls" maxlength="40"></label><label>번호<input required name="num" maxlength="40"></label><label>이름<input required name="student" maxlength="40"></label></div>
+<label for="lines">입력에서 출력까지<small>회로 P에서 G1의 입력과 출력, G2의 두 입력과 출력을 A·B·M·Y 이름으로 설명하세요. 예상과 실행이 다르면 처음 다른 선을, 모두 같으면 검산한 행을 쓰세요.</small></label><textarea id="lines" name="lines" data-label="입력에서 출력까지" maxlength="240" required></textarea>
+<label for="paths">회로 P·Q의 경로 비교<small>같은 입력에서 Y는 같지만 M이 달랐던 행 하나를 고르세요. 두 회로의 M과 Y, 게이트 순서를 적으세요.</small></label><textarea id="paths" name="paths" data-label="회로 P·Q의 경로 비교" maxlength="240" required></textarea>
+<label for="repairnote">반전 누락과 수정 근거<small>복사 도면에서 처음 어긋난 게이트를 짚으세요. 선택한 같은 입력의 수정 전·후 M과 Y를 써서 정본과 다시 비교하세요.</small></label><textarea id="repairnote" name="repairnote" data-label="반전 누락과 수정 근거" maxlength="240" required></textarea>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>예측·실행 비교 논리도 · 작성본</h2><p></p><dl></dl></section></main><script>
+
+
+
+const slides=Array.from(document.querySelectorAll('.slide'));
+let current=0;
+function show(index){
+  current=index;
+  slides.forEach((slide,i)=>slide.hidden=i!==current);
+  document.getElementById('previous').disabled=current===0;
+  document.getElementById('next').disabled=current===slides.length-1;
+  document.getElementById('position').textContent=(current+1)+' / '+slides.length;
+}
+document.getElementById('previous').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+show(0);
+
+const el=id=>document.getElementById(id);
+const combinations=['00','01','10','11'];
+const predictions=new Map(),results={P:new Map(),Q:new Map()};
+let stage=0,beforeBits='',repairRecord=null;
+function signalPair(network,bits){
+  const [a,b]=Array.from(bits,Number), m=network==='P'?1-a:a*b;
+  return String(m)+(network==='P'?m*b:1-m);
+}
+function firstDiff(guess,value){return !guess||!value?'—':guess[0]!==value[0]?'M':guess[1]!==value[1]?'Y':'일치'}
+function drawLog(){
+  const rows=el('log');rows.replaceChildren();
+  for(const bits of combinations){
+    const row=rows.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=bits;row.append(th);
+    const guess=predictions.get(bits), actual=results.P.get(bits),diff=firstDiff(guess,actual);
+    for(const value of [guess,actual,diff,results.Q.get(bits)]){
+      const td=row.insertCell();td.textContent=value||'—';if(value==='M'||value==='Y')td.classList.add('diff');
+    }
+  }
+}
+function resetStep(){
+  stage=0;const bits=el('bits').value,isP=el('network').value==='P';
+  el('guess').value=isP?(predictions.get(bits)||''):'';
+  el('guess').disabled=!isP;el('guess').readOnly=predictions.has(bits);
+  el('guess').setCustomValidity('');el('step2').disabled=true;
+  el('traceout').textContent='먼저 G1을 실행하세요.';
+}
+el('network').onchange=resetStep;el('bits').onchange=resetStep;
+el('guess').oninput=()=>el('guess').setCustomValidity('');
+el('step1').onclick=()=>{
+  const net=el('network').value,bits=el('bits').value,g=el('guess');
+  if(net==='P'){
+    if(!/^[01]{2}$/.test(g.value)){g.setCustomValidity('M과 Y를 0·1 두 자리로 먼저 예상하세요.');g.reportValidity();g.focus();return}
+    predictions.set(bits,g.value);g.readOnly=true;
+  }
+  el('traceout').textContent=net+' 입력 '+bits+' → G1의 M='+signalPair(net,bits)[0]+' · G2 대기';
+  stage=1;el('step2').disabled=false;drawLog();
+};
+el('step2').onclick=()=>{
+  if(stage!==1)return;
+  const net=el('network').value,bits=el('bits').value,pair=signalPair(net,bits);
+  results[net].set(bits,pair);el('traceout').textContent=net+' 입력 '+bits+' → M='+pair[0]+' → Y='+pair[1];
+  stage=2;el('step2').disabled=true;drawLog();
+};
+function clearRepair(){
+  beforeBits='';repairRecord=null;el('original').textContent='';el('repaired').textContent='';
+  el('retest').disabled=true;el('place').value='';
+}
+el('repairbits').onchange=clearRepair;
+el('before').onclick=()=>{
+  clearRepair();beforeBits=el('repairbits').value;
+  const [a,b]=Array.from(beforeBits,Number);
+  el('original').textContent='입력 '+beforeBits+' · 정비 도면 MY='+String(a)+(a*b)+' · 정본 P의 MY='+signalPair('P',beforeBits);
+  el('retest').disabled=false;
+};
+el('place').onchange=()=>{repairRecord=null;el('repaired').textContent=''};
+el('retest').onclick=()=>{
+  const where=el('place').value;
+  if(!where){el('repaired').textContent='복원할 위치를 선택하세요.';el('place').focus();return}
+  const [a,b]=Array.from(beforeBits,Number), old=String(a)+(a*b),standard=signalPair('P',beforeBits);
+  const after=where==='G1'?String(1-a)+((1-a)*b):String(a)+(1-a*b);
+  repairRecord='AB '+beforeBits+' · 정비 도면 '+old+' → '+where+' 복원 '+after+' · 정본 '+standard;
+  el('repaired').textContent=repairRecord+' · '+(after===standard?'같은 값':'다른 값');
+};
+function observationAnswers(){
+  return [...combinations.map(bits=>['AB '+bits+' (MY)','P 예상 '+predictions.get(bits)+' / P 실행 '+results.P.get(bits)+' / 첫 차이 '+firstDiff(predictions.get(bits),results.P.get(bits))+' / Q 실행 '+(results.Q.get(bits)||'미시험')]),['반전 복원 시험',repairRecord]];
+}
+function ready(){
+  let message='';
+  if(results.P.size!==4)message='P의 네 입력에서 G2까지 실행하세요.';
+  else if(!combinations.some(bits=>{const p=results.P.get(bits),q=results.Q.get(bits);return q&&p[1]===q[1]&&p[0]!==q[0]}))message='Q를 실행해 P와 Y는 같고 M은 다른 비교 행을 찾으세요.';
+  else if(!repairRecord)message='정비 도면과 반전을 복원한 도면을 같은 입력으로 시험하세요.';
+  if(message){status.textContent=message;return false}
+  return true;
+}
+resetStep();drawLog();clearRepair();
+
+const filled=document.getElementById('filled');
+document.getElementById('print').onclick=()=>{document.body.classList.remove('filled-mode');window.print()};
+document.getElementById('printFilled').onclick=()=>{
+  const form=document.getElementById('answer-form');
+  if(!form.reportValidity() || !ready())return;
+  filled.querySelector('p').textContent=['cls','num','student'].map(name=>form.elements.namedItem(name).value.trim()).join(' · ');
+  const list=filled.querySelector('dl');list.replaceChildren();
+  for(const [name,values] of observationAnswers()){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=values;list.append(dt,dd)}
+  for(const input of form.querySelectorAll('textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+    const label=document.createElement('dt'), answer=document.createElement('dd');
+    label.textContent=input.dataset.label;answer.textContent=input.value.trim();list.append(label,answer);
+  }
+  document.body.classList.add('filled-mode');window.print();
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('filled-mode'));
+const form=document.getElementById('answer-form');
+const status=document.getElementById('status');
+form.oninput=e=>{e.target.setCustomValidity('');status.textContent=''};
+let previousContent='', id='';
+form.onsubmit=e=>{
+  e.preventDefault();
+  for(const input of form.querySelectorAll('input,textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+  }
+  if(!ready())return;
+  const value=key=>form.elements.namedItem(key).value.trim();
+  const answer={type:'practice-answer-v1',tool:form.dataset.tool,cls:value('cls'),num:value('num'),name:value('student'),task:form.dataset.task,
+    answers:[...observationAnswers().map(row=>row.join(' · ')),...Array.from(form.querySelectorAll('textarea'),input=>input.dataset.label+' · '+input.value.trim())]};
+  const content=JSON.stringify(answer);
+  if(content!==previousContent){id=crypto.randomUUID();previousContent=content}
+  answer.id=id;
+  const href=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=href;link.download=[answer.tool,answer.cls,answer.num,answer.name].join('_').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_')+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),2000);
+  status.textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+};
+</script></body></html>
