@@ -141,6 +141,29 @@ table.sl-k td{font-size:clamp(15px,1.5vw,26px);font-weight:800;width:16%}
 .gcard:hover{border-color:var(--pri)}
 .gcard b{display:block;font-size:15.5px;margin-bottom:4px}
 .gcard span{font-size:13px;color:var(--dim)}
+.probe-lab{--ink:#102f43;--bright:#6dedd0;--soft:#eaf8f6;border-color:#a8cbc7}
+.probe-board{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;padding:18px;
+  color:#f4fffc;background:linear-gradient(125deg,#12384b,#164555 62%,#11585a);
+  border-radius:12px;border:1px solid #2c5c68;margin:10px 0 16px}
+.probe-input,.probe-output{display:grid;gap:4px;line-height:1.2}
+.probe-board small{color:#d0e8ec;font-size:14px;font-weight:700}
+.probe-input b{font-size:clamp(20px,3vw,28px);font-variant-numeric:tabular-nums}
+.probe-output{margin-left:auto;padding-left:14px;border-left:1px solid #72a1a6}
+.probe-output b{display:flex;gap:8px;align-items:center;font-size:clamp(18px,2.6vw,25px)}
+.probe-lamp{width:16px;height:16px;flex:none;border-radius:50%;background:#192f3b;border:2px solid #a4c9cc}
+.probe-output[data-level="1"] .probe-lamp{background:var(--bright);border-color:#d9fff2;box-shadow:0 0 12px #75ffdf}
+.probe-output[data-level="?"] .probe-lamp{border-style:dashed;background:transparent}
+.probe-layout{display:grid;grid-template-columns:minmax(185px,.78fr) minmax(0,1.5fr);gap:14px 24px;align-items:start}
+.probe-lab table.grid{width:100%;font-size:16px}
+.probe-lab caption{font-weight:700;color:var(--ink);padding-bottom:6px}
+.probe-lab tr[aria-current="true"] td{background:var(--soft);font-weight:800}
+.probe-lab tr[aria-current="true"] td:first-child{border-left:4px solid #136b68}
+.probe-lab .btn{font-size:16px;min-height:44px}
+.probe-lab [data-probes] button{background:#eaf6f4;border:1px solid #84b9ac;color:#104e49}
+.probe-lab [data-decision] .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.probe-lab [data-decision] .row .btn{padding:9px 4px}
+.probe-lab [role="status"]{min-height:1.5em;color:var(--ink)}
+@media(max-width:650px){.probe-layout{grid-template-columns:1fr}.probe-board{gap:10px;padding:12px}}
 
 table.grid{border-collapse:collapse;font-size:15px}
 table.grid th,table.grid td{border:1px solid var(--line);padding:6px 10px;text-align:center;min-width:38px}
@@ -752,11 +775,12 @@ const GAMES = [
   { id:'bld', emoji:'🔧', name:'회로 조립',            desc:'기본 게이트만으로 목표 진리표가 나오는 회로를 만듭니다.', run:gameBuild },
   { id:'km',  emoji:'🗺️', name:'카노맵 묶기',          desc:'1을 가장 크게 묶어 논리식을 뽑아냅니다. 양쪽 끝도 이어집니다.', run:gameKmap },
   { id:'spd', emoji:'⚡', name:'2진 변환 속도전',      desc:'60초 동안 진수·보수·코드 변환을 몇 개 맞히나.', run:gameSpeed },
+  { id:'probe', emoji:'🔎', name:'숨은 게이트 실험', desc:'짝 활동 · 입력 하나를 바꾸고 출력을 예상해 게이트의 이름을 찾습니다.', run:gameProbe },
 ];
 
 function renderGameMenu(v){
   v.appendChild(el('<div class="card"><h3>🎮 게임</h3>'
-    + '<div class="muted">배우기에서 본 내용을 손으로 해 보는 곳입니다. 결과는 게임마다 따로 제출됩니다.</div></div>'));
+    + '<div class="muted">배우기에서 본 내용을 손으로 해 보세요. 점수 게임은 결과를 따로 제출할 수 있습니다.</div></div>'));
   const g = el('<div class="gmenu"></div>');
   GAMES.forEach(gm=>{
     const b = el('<button class="gcard"><b>'+gm.emoji+' '+gm.name+'</b><span>'+gm.desc+'</span>'
@@ -947,6 +971,102 @@ const TARGETS = [
   { t:'A 가 1이고 B 가 0일 때만 0 (A′ + B)', y:[1,1,0,1] },
   { t:'2×4 디코더의 출력 Y₁ (A=0, B=1 일 때만 1)', y:[0,1,0,0] },
 ];
+
+function gameProbe(v){
+  const gm = GAMES.find(game=>game.id==='probe');
+  const rows = rowsFor(2);
+  const gates = ['AND','OR','XOR','NAND','NOR','XNOR'];
+  const rules = {
+    AND:'두 입력이 모두 1이면 출력은 1입니다.', OR:'어느 한 입력이라도 1이면 출력은 1입니다.',
+    XOR:'두 입력이 서로 다르면 출력은 1입니다.', NAND:'두 입력이 모두 1일 때만 출력은 0입니다.',
+    NOR:'두 입력이 모두 0일 때만 출력은 1입니다.', XNOR:'두 입력이 서로 같으면 출력은 1입니다.'
+  };
+  function output(name, row){
+    const [a,b] = rows[row];
+    if(name==='XOR') return Number(a!==b);
+    if(name==='XNOR') return Number(a===b);
+    return BGATES[name].f(a,b);
+  }
+  const order = window.FixOrder && FixOrder.on ? gates.slice() : shuffle(gates);
+  let round = 0;
+  function start(){
+    const target = order[round % order.length];
+    const seen = [output(target,0),null,null,null];
+    let row = 0;
+    let guess = null;
+    let message = '입력 00의 출력을 먼저 관찰했습니다. 어느 입력을 바꿔 볼까요?';
+    v.innerHTML='';
+    gameHead(v, gm, '<p>한 사람은 입력을 바꾸고 다른 사람은 출력을 예상하세요. 어떤 관찰로 게이트를 구분했는지 짝에게 설명해 보세요.</p>'
+      + '<details><summary>먼저 배우기 · 게이트 6개의 출력 비교</summary>'
+      + '<div class="tw"><table class="grid"><caption>입력별 출력 Y</caption><thead><tr><th>게이트</th>'
+      + rows.map(bits=>'<th scope="col">'+bits.join('')+'</th>').join('')+'</tr></thead><tbody>'
+      + gates.map(name=>'<tr><th scope="row">'+name+'</th>'+rows.map((_,i)=>'<td>'+output(name,i)+'</td>').join('')+'</tr>').join('')
+      + '</tbody></table></div></details>');
+    const panel = el('<section class="card probe-lab"><h3>실험 '+(round+1)+' · 숨은 게이트</h3>'
+      + '<div class="probe-board"><div class="probe-input"><small>입력 A</small><b data-a></b></div>'
+      + '<div class="probe-input"><small>입력 B</small><b data-b></b></div><div class="probe-output"><small>출력 Y</small>'
+      + '<b><i class="probe-lamp" aria-hidden="true"></i><span data-y></span></b></div></div>'
+      + '<div class="probe-layout"><table class="grid"><caption>관찰한 진리표</caption>'
+      + '<thead><tr><th scope="col">입력 A</th><th scope="col">입력 B</th><th scope="col">출력 Y</th></tr></thead><tbody>'
+      + rows.map(([a,b])=>'<tr><td>'+a+'</td><td>'+b+'</td><td class="vcell"></td></tr>').join('')
+      + '</tbody></table><div><div class="row" data-probes></div>'
+      + '<p role="status" aria-live="polite"></p><div data-decision></div></div></div></section>');
+    v.appendChild(panel);
+    const resultCells = panel.querySelectorAll('.vcell');
+    const probes = panel.querySelector('[data-probes]');
+    const decision = panel.querySelector('[data-decision]');
+    function draw(focusNext){
+      const pending = seen[row]===null;
+      rows.forEach((_,i)=>{
+        resultCells[i].textContent = seen[i]===null ? '?' : seen[i];
+        resultCells[i].parentElement.setAttribute('aria-current',String(i===row));
+      });
+      panel.querySelector('[data-a]').textContent=rows[row][0];
+      panel.querySelector('[data-b]').textContent=rows[row][1];
+      panel.querySelector('.probe-output').dataset.level=pending?'?':String(seen[row]);
+      panel.querySelector('[data-y]').textContent=pending?'? · 예상하기':seen[row]?'1 · 켜짐':'0 · 꺼짐';
+      panel.querySelector('[role="status"]').textContent = message;
+      probes.innerHTML='';
+      decision.innerHTML='';
+      if(guess!==null){
+        const conflict = rows.findIndex((_,i)=>seen[i]!==null && output(guess,i)!==seen[i]);
+        const why = conflict<0 ? '관찰한 출력으로 '+target+'를 찾아냈습니다!' :
+          '입력 '+rows[conflict].join('')+'에서 '+guess+'의 출력은 '+output(guess,conflict)+'이고, 관찰값은 '+seen[conflict]+'입니다. 숨은 게이트는 '+target+'입니다.';
+        decision.innerHTML='<p role="status" class="'+(conflict<0?'tip':'warn')+'">'+why+' '+rules[target]+'</p><button class="btn btn-primary">역할 바꿔 다음 게이트</button>';
+        decision.querySelector('button').onclick=()=>{round++; start(); v.querySelector('summary').focus();};
+        if(focusNext) decision.querySelector('button').focus();
+        return;
+      }
+      if(pending){
+        probes.innerHTML='<button class="btn" data-value="0">출력 0 예상</button><button class="btn" data-value="1">출력 1 예상</button>';
+        probes.querySelectorAll('button').forEach(button=>{button.onclick=()=>{
+          const actual=output(target,row);
+          seen[row]=actual;
+          message='입력 '+rows[row].join('')+' · 예상 '+button.dataset.value+' → 관찰 '+actual+'.';
+          draw(true);
+        };});
+      } else {
+        probes.innerHTML='<button class="btn" data-flip="2">A만 바꾸기</button><button class="btn" data-flip="1">B만 바꾸기</button>';
+        probes.querySelectorAll('button').forEach(button=>{button.onclick=()=>{
+          row ^= Number(button.dataset.flip);
+          message = seen[row]===null ? '이 입력에서 나올 출력을 예상해 보세요.' : '이미 관찰한 입력입니다. 다른 입력으로 이동할 수 있습니다.';
+          draw(true);
+        };});
+        const matches = gates.filter(name=>rows.every((_,i)=>seen[i]===null || output(name,i)===seen[i]));
+        if(matches.length===1){
+          decision.innerHTML='<p>관찰 기록을 만족하는 게이트는 하나입니다. 어느 게이트인가요?</p><div class="row">'
+            +gates.map(name=>'<button class="btn" data-gate="'+name+'">'+name+'</button>').join('')+'</div>';
+          decision.querySelectorAll('button').forEach(button=>{button.onclick=()=>{guess=button.dataset.gate; message=''; draw(true);};});
+        } else {
+          decision.innerHTML='<p class="muted">지금까지의 기록과 맞는 게이트가 '+matches.length+'개입니다. 입력을 바꾸어 다른 줄도 관찰하세요.</p>';
+        }
+      }
+      if(focusNext) probes.querySelector('button').focus();
+    }
+    draw(false);
+  }
+  start();
+}
 
 function gameBuild(v){
   const gm = GAMES[1];
