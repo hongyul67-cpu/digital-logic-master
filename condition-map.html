@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>설비 동작 조건과 논리식 · 디지털 논리 회로</title><style>:root{--accent:#195581}:root{--ink:#172d36;--line:#b4c4c8}*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:1rem/1.65 "맑은 고딕",system-ui,sans-serif}main{max-width:54rem;margin:auto;padding:1rem}header,section{border:1px solid var(--line);border-radius:.8rem;background:white;padding:clamp(1rem,3vw,1.7rem);margin-bottom:1rem}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(1.6rem,4vw,2.4rem)}h2{font-size:1.4rem}h3{font-size:1.08rem}a{color:var(--accent)}nav,.controls,.student{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}nav a,button{font:inherit;font-weight:650;background:white;color:var(--accent);border:1px solid var(--accent);border-radius:.45rem;padding:.4rem .7rem;cursor:pointer}button[type=submit]{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:default}.slide,.source{background:#f0f5f5;padding:1rem;margin:.55rem 0 1rem;border-left:4px solid var(--accent)}.source p:last-child{margin-bottom:0}table{border-collapse:collapse;width:100%;margin:.3rem 0 .6rem}td,th{border:1px solid var(--line);padding:.18rem .4rem;text-align:left}caption{text-align:left;font-size:.88em}.student label{flex:1 1 6rem;min-width:0}label{display:block;font-weight:bold;margin:.6rem 0}label small{display:block;font-weight:normal}input,textarea{width:100%;max-width:100%;font:inherit;padding:.42rem;border:1px solid #80959a;border-radius:.35rem}textarea{display:block;min-height:4rem;resize:vertical}.paper{display:none}.sheet-list{padding-left:1.55rem}.sheet-list li{margin:.45rem 0}.course{font-weight:bold;color:var(--accent)}@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:white;font-size:9.5pt;line-height:1.3}main{padding:0}header,#slides,#assignment,button,.screen{display:none!important}#worksheet{border:0;margin:0;padding:0}.paper{display:block}.source{padding:2.5mm;margin:2mm 0 3mm;border:1px solid #8f9fa2}.source h3{font-size:10pt}h2{font-size:16pt}.sheet-list{margin:2mm 0}.sheet-list li{margin:1mm 0;break-inside:avoid}.sheet-list li:after{content:'';display:block;height:10mm;border-bottom:1px solid #819293}.source p{margin:1mm 0}td,th{padding:1mm}h3{margin:1mm 0}}
+#filled{display:none}@media print{body.filled-mode #worksheet{display:none}body.filled-mode #filled{display:block;border:0;padding:0}#filled dl{margin:0}#filled dt{font-weight:bold;color:var(--accent);border-bottom:1px solid #aaa;margin-top:2mm}#filled dd{margin:.8mm 0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}#filled p{margin-bottom:2mm}}#experiment .bench{border:1px solid var(--line);padding:.8rem;margin-top:.7rem;background:#f0f5f8}#experiment select{font:inherit;padding:.4rem}button[aria-pressed=true]{background:#174d73;color:white}#experiment output{display:block;font-weight:bold;margin:.5rem 0}#experiment input{max-width:10rem}.grid-cells td,.grid-cells th{text-align:center}.grid-cells td{min-width:2rem}.grid-cells caption{margin:.5rem 0}.worksheet-lines li:after{height:8mm}@media print{#experiment{display:none!important}.grid-cells td{height:7mm}.sheet-list li:after{height:7mm}}.trace-route{display:grid;gap:.4rem;background:#eff5f8;padding:.8rem;border-left:4px solid var(--accent)}.trace-route b{color:var(--accent)}.grid-cells .diff{font-weight:bold;color:#8d410e}.bench input{max-width:6rem!important}#experiment fieldset{min-width:0;margin:1rem 0;padding:1rem;border:1px solid var(--line)}#experiment legend{font-weight:bold}#experiment table{table-layout:fixed}#experiment td,#experiment th{overflow-wrap:anywhere}.small-note{font-size:.91rem}.sheet-list li:after{height:7mm}.prompt{border-top:1px solid #b5c6cc;margin-top:.8rem;padding-top:.55rem}.slide aside{padding:.45rem .6rem;background:white;border:1px solid #a6b8bc}.settings{display:flex;align-items:end;flex-wrap:wrap;gap:.55rem}.settings label{min-width:5rem}.results{overflow-wrap:anywhere}#formula{max-width:100%!important;width:26rem}#expected{max-width:9rem!important}.flow{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem}.flow label{font-size:.92rem}#experiment select{max-width:100%}.slide table{max-width:29rem}fieldset{border-radius:.5rem}.paper-grid th,.paper-grid td{font-size:.96em;padding:.14rem .3rem}#experiment .paper-grid td{min-width:0}.source{background:white}@media print{.sheet-list li:after{height:6mm}.paper-grid td{height:6mm}#worksheet p{margin-bottom:1.2mm}#worksheet h3{font-size:10pt}}</style></head>
+
+
+
+
+<body><main><header><a href="index.html">디지털논리회로 홈</a>　<a href="circuit-trace.html">3~5차시 복합 회로 추적</a><p class="course">디지털 논리 회로 · 기존 6~7차시 · 학기 11~17주</p><h1>설비 동작 조건을 논리식으로 표현하기</h1><p>분류기의 동작 문장을 논리식으로 바꾸고, 틀린 식을 드러내는 입력을 찾으세요. 마지막에는 자재함 보충 표시등을 새로 설계합니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#experiment">조건표 실험</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header><section id="slides"><h2>설명 슬라이드</h2>
+<article class="slide"><h3>6차시 · 11주 | 현장 문장을 입력 이름으로</h3><p>분류기 모형의 표시등이 켜진 이유를 읽으려면 입력 이름과 1의 뜻부터 정해야 합니다. R은 운전 요청이 있음, D는 상자가 감지됨을 뜻합니다. 표시등 Y=1은 분류를 요청하는 상태입니다.</p><aside>R=0, D=1 → 상자는 있지만 운전 요청은 없음.</aside><p class="prompt"><b>함께 생각하기</b>　R=1, D=0을 작업자의 말 한 문장으로 바꿔 보세요.</p></article>
+<article class="slide"><h3>6차시 · 12주 | 두 조건을 한 식으로</h3><p>“요청이 있고 상자도 감지될 때만”의 ‘도’와 ‘때만’에 밑줄을 그으세요. AND는 두 입력 모두가 1일 때만 1입니다. 먼저 정지를 고려하지 않은 기본 결과를 적습니다.</p><aside>RD 00 → 0　01 → 0　10 → 0　11 → 1</aside><p class="prompt"><b>함께 생각하기</b>　01과 10을 빼고 00과 11만 시험하면 OR로 잘못 적은 식을 구별할 수 있을까요?</p></article>
+<article class="slide"><h3>6차시 · 13주 | 정지 요청을 더하기</h3><p>S=1은 정지 요청이 들어왔다는 뜻입니다. R과 D가 그대로여도 S가 0에서 1이 되면 Y가 1로 남아서는 안 됩니다. S를 뒤집은 값은 어느 게이트로 보내야 할까요?</p><aside>RDS 110 → 준비 조건 1, 정지 없음　|　111 → 준비 조건 1, 정지 요청 있음</aside><p class="prompt"><b>함께 생각하기</b>　실험 1에서 두 행을 대조하고, NOT가 어느 입력에 붙는지 조건표에 표시하세요.</p></article>
+<article class="slide"><h3>6차시 · 14주 | 경보 두 개가 겹칠 때</h3><p>두 수거통 센서 U와 V 중 어느 한 곳이라도 가득 차면 경보등을 켭니다. 두 통이 동시에 가득 차도 경보는 계속 켜져야 합니다. “하나라도”와 “정확히 하나”는 다른 요구입니다.</p><aside>UV=01에서는 OR와 XOR 모두 1이다. 11을 넣으면 두 식을 구별할 수 있다.</aside><p class="prompt"><b>함께 생각하기</b>　실험 2에서 짝이 XOR를 골랐다면 어느 관찰값을 보여 주겠습니까?</p></article>
+<article class="slide"><h3>7차시 · 15주 | 중간선이 있는 논리도</h3><p>한 번에 그리기 어렵다면 두 입력을 먼저 묶어 중간선 M에 이름을 붙이세요. 다음 게이트는 M과 세 번째 입력을 받습니다. 독립 과제에서는 게이트 두 개와 반전 위치를 직접 고를 수 있습니다.</p><aside>예시　R,D → AND → M　　M, NOT S → AND → Y</aside><p class="prompt"><b>함께 생각하기</b>　M=0이라면 정지 요청이 없어도 Y가 0인 이유를 그림의 두 번째 게이트로 설명하세요.</p></article>
+<article class="slide"><h3>7차시 · 16주 | 짝에게 보낼 반례</h3><p>짝은 정지 요청을 빼고 Y=R AND D로 적었습니다. 표현만 고쳐 달라고 하면 차이가 보이지 않습니다. 원래 요구의 Y와 짝 식의 Y가 다른 입력 하나를 찾아 세 비트를 모두 제시하세요.</p><aside>반례 기록 칸　입력 ___ / 짝 식의 출력 ___ / 요구 출력 ___ / 바꿀 조건 ___</aside><p class="prompt"><b>함께 생각하기</b>　두 출력이 같은 행을 보여 주면 빠진 조건을 증명할 수 있나요?</p></article>
+<article class="slide"><h3>7차시 · 17주 | 다른 설비에서 독립 검증</h3><p>두 자재함 중 한 곳이라도 부족하면 보충 표시를 켭니다. 정리 시간에는 어느 쪽이 부족해도 표시를 끕니다. 이전 분류기와 요구가 어떻게 달라졌는지를 먼저 문장으로 짚으세요.</p><aside>L·R·H 세 비트 → 000, 001, 010, 011, 100, 101, 110, 111의 여덟 행</aside><p class="prompt"><b>함께 생각하기</b>　답을 예상한 뒤 식을 쓰고 논리도를 만드세요. 전체 실행에서 첫 차이가 보이면 어느 입력이나 게이트를 고칠지 기록하세요.</p></article>
+<div class="controls"><button type="button" id="previous">이전 장</button><span id="position" aria-live="polite"></span><button type="button" id="next">다음 장</button></div></section>
+<section id="experiment"><h2>조건표 실험</h2>
+<fieldset class="bench"><legend>1 · 분류기 식과 짝의 반례</legend><p>운전 요청 R과 상자 감지 D가 모두 있어야 분류 표시 Y가 켜집니다. 정지 요청 S가 있으면 Y는 꺼집니다. 짝이 제출한 식은 R AND D입니다.</p>
+<div class="settings"><label for="sortgate">R과 D 결합 <select id="sortgate"><option value="">선택</option><option>AND</option><option>OR</option></select></label><label for="stop">정지 처리 <select id="stop"><option value="">선택</option><option value="skip">S 생략</option><option value="s">AND S</option><option value="not">AND NOT S</option></select></label></div>
+<label for="counter">짝의 식을 시험할 반례 입력 RDS</label><select id="counter"><option value="">선택</option>
+<option>000</option>
+<option>001</option>
+<option>010</option>
+<option>011</option>
+<option>100</option>
+<option>101</option>
+<option>110</option>
+<option>111</option>
+</select> <button id="sortRun" type="button">분류 조건 대조</button><output id="sortOut" class="results" aria-live="polite"></output>
+<table class="grid-cells"><thead><tr><th>입력 RDS</th><th>기본 R AND D</th><th>정지 포함 요구</th><th>내 식의 Y</th></tr></thead><tbody id="sortRows"></tbody></table></fieldset>
+<fieldset class="bench"><legend>2 · 센서 두 개의 경보</legend><p>U와 V 중 하나라도 가득 차면 경보를 켜고, 두 곳이 동시에 가득 차도 켭니다.</p><label for="alarmGate">경보식 U와 V <select id="alarmGate"><option value="">선택</option><option>AND</option><option>OR</option><option>XOR</option></select></label><button id="alarmRun" type="button">경보 네 조합 시험</button><output id="alarmOut" aria-live="polite"></output></fieldset>
+<fieldset class="bench"><legend>3 · 독립 과제 | 자재함 보충 표시등</legend><p>왼쪽 또는 오른쪽 자재함이 부족하면 표시등 Y가 켜집니다. 정리 시간에는 항상 꺼집니다. L=왼쪽 부족, R=오른쪽 부족, H=정리 시간입니다. 참은 1입니다.</p>
+<label for="expected">전체 입력의 예상 Y<small>LRH 000, 001, 010, 011, 100, 101, 110, 111 순서로 0·1 여덟 자리를 적으세요. 첫 실행의 예상은 파일에 남습니다.</small></label><input id="expected" maxlength="8" pattern="[01]{8}" inputmode="numeric">
+<label for="formula">내 논리식 Y = <small>L, R, H와 AND, OR, XOR, NOT, 괄호를 사용할 수 있습니다. 예를 들어 NOT L은 L의 반대입니다. NOT → AND → XOR → OR 순서로 계산합니다.</small></label><input id="formula" maxlength="100" autocomplete="off" spellcheck="false">
+<h3>내 논리도</h3><div class="flow"><span>L, R →</span><label for="g1">G1 <select id="g1"><option value="">선택</option><option>AND</option><option>OR</option><option>XOR</option></select></label><span>→ M</span></div><div class="flow"><span>M과</span><label for="hin">세 번째 입력 <select id="hin"><option value="">선택</option><option>H</option><option>NOT H</option></select></label><span>→</span><label for="g2">G2 <select id="g2"><option value="">선택</option><option>AND</option><option>OR</option><option>XOR</option></select></label><span>→ Y</span></div>
+<button type="button" id="transferRun">식과 논리도 8행 시험</button><output id="transferOut" aria-live="polite"></output><table class="grid-cells"><thead><tr><th>LRH</th><th>내 예상</th><th>요구 Y</th><th>식 Y</th><th>도면 M</th><th>도면 Y</th></tr></thead><tbody id="transferRows"></tbody></table></fieldset></section>
+<section id="worksheet"><p class="course">디지털 논리 회로 · 6~7차시</p><h2>동작 조건표와 논리식</h2><p class="paper">반 ______ 번호 ______ 이름 __________</p><p><b>분류기</b>　운전 요청 R과 상자 감지 D가 모두 있으면 켜고, 정지 요청 S가 있으면 끕니다. 각 입력의 1·0 뜻을 적으세요. R __________　D __________　S __________</p>
+<p><b>경보</b>　두 통 U·V 중 하나라도 가득 차면 켜며 두 통이 동시에 차도 켭니다. 식 __________　00·01·10·11 출력 __________　동시 입력의 근거 __________</p>
+<p><b>독립 과제</b>　왼쪽 L 또는 오른쪽 R 자재함이 부족하면 켜고 정리 시간 H에는 끕니다. 내 식 Y = ______________________　내 도면 L,R → G1 ______ → M / M, ______ → G2 ______ → Y</p>
+<table class="paper-grid grid-cells"><caption>분류기와 독립 과제의 입력을 같은 이진수 순서로 배열한 표</caption><thead><tr><th>RDS / LRH</th><th>기본 R·D</th><th>분류기 Y</th><th>독립 예상</th><th>독립 식 Y</th><th>도면 M/Y</th></tr></thead><tbody>
+<tr><th>000</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>001</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>010</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>011</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>100</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>101</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>110</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>111</th><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table><ol class="sheet-list">
+<li><b>분류기의 입력 약속과 식</b>　R·D·S 각각 1의 뜻과 0의 뜻을 적고, 기본 조건과 정지 조건이 식에서 어떻게 결합되는지 쓰세요.</li>
+<li><b>경보와 짝의 반례</b>　경보의 두 센서가 동시에 1일 때 결과를 설명하세요. 분류기에서 고른 반례 입력, 짝 식의 출력, 요구 출력과 수정 이유를 적으세요.</li>
+<li><b>새 설비의 검증 근거</b>　자재함의 식과 도면을 시험하고 대표 입력의 M·Y를 비교하세요. 첫 예상이나 초안에서 수정한 점 또는 여덟 행이 맞는지 검산한 방법을 쓰세요.</li>
+</ol><button type="button" id="print">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제</h2><p>세 실험에서 마지막에 시험한 조건과 독립 과제의 첫 예상이 파일에 담깁니다. 입력을 바꿨다면 다시 시험하고, 아래에 자신의 판단을 적으세요.</p><form id="answer-form" data-tool="conditionmap" data-task="디지털 논리 회로 6~7차시 · 동작 조건표와 논리식"><div class="student"><label>반<input required name="cls" maxlength="40"></label><label>번호<input required name="num" maxlength="40"></label><label>이름<input required name="student" maxlength="40"></label></div>
+<label for="meaning">분류기의 입력 약속과 식<small>R·D·S 각각 1의 뜻과 0의 뜻을 적고, 기본 조건과 정지 조건이 식에서 어떻게 결합되는지 쓰세요.</small></label><textarea id="meaning" name="meaning" data-label="분류기의 입력 약속과 식" maxlength="240" required></textarea>
+<label for="revision">경보와 짝의 반례<small>경보의 두 센서가 동시에 1일 때 결과를 설명하세요. 분류기에서 고른 반례 입력, 짝 식의 출력, 요구 출력과 수정 이유를 적으세요.</small></label><textarea id="revision" name="revision" data-label="경보와 짝의 반례" maxlength="240" required></textarea>
+<label for="evidence">새 설비의 검증 근거<small>자재함의 식과 도면을 시험하고 대표 입력의 M·Y를 비교하세요. 첫 예상이나 초안에서 수정한 점 또는 여덟 행이 맞는지 검산한 방법을 쓰세요.</small></label><textarea id="evidence" name="evidence" data-label="새 설비의 검증 근거" maxlength="240" required></textarea>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>동작 조건표와 논리식 · 작성본</h2><p></p><dl></dl></section></main><script>
+
+
+
+
+const slides=Array.from(document.querySelectorAll('.slide'));
+let current=0;
+function show(index){
+  current=index;
+  slides.forEach((slide,i)=>slide.hidden=i!==current);
+  document.getElementById('previous').disabled=current===0;
+  document.getElementById('next').disabled=current===slides.length-1;
+  document.getElementById('position').textContent=(current+1)+' / '+slides.length;
+}
+document.getElementById('previous').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+show(0);
+
+
+const el=id=>document.getElementById(id);
+const combos=Array.from({length:8},(_,n)=>n.toString(2).padStart(3,'0'));
+function combine(op,a,b){return op==='AND'?a*b:op==='OR'?Math.max(a,b):Number(a!==b)}
+function table(id,rows){
+  const body=el(id);body.replaceChildren();
+  for(const [label,...values] of rows){const row=body.insertRow(),head=document.createElement('th');head.scope='row';head.textContent=label;row.append(head);for(const v of values)row.insertCell().textContent=v}
+}
+function empty(id,cols){table(id,combos.map(r=>[r,...Array(cols).fill('—')]))}
+const completed={sort:null,alarm:null,transfer:null};
+let firstRun=null;
+function value(id){return el(id).value.trim()}
+function resetWhen(ids,stage,out,clear){
+  for(const id of ids)el(id).addEventListener('input',()=>{completed[stage]=null;el(out).textContent='변경한 조건으로 다시 시험하세요.';if(clear)clear()});
+}
+function allSelected(ids,out){
+  const missing=ids.find(id=>!value(id));
+  if(!missing)return true;
+  el(out).textContent='입력과 게이트를 모두 선택하거나 작성하세요.';el(missing).focus();return false;
+}
+empty('sortRows',3);empty('transferRows',5);
+resetWhen(['sortgate','stop','counter'],'sort','sortOut',()=>empty('sortRows',3));
+resetWhen(['alarmGate'],'alarm','alarmOut');
+resetWhen(['expected','formula','hin','g1','g2'],'transfer','transferOut',()=>empty('transferRows',5));
+el('sortRun').onclick=()=>{
+  if(!allSelected(['sortgate','stop','counter'],'sortOut'))return;
+  const gate=value('sortgate'),stop=value('stop'),counter=value('counter');
+  const rows=combos.map(bits=>{const [r,d,s]=Array.from(bits,Number),basic=r*d,first=combine(gate,r,d);return [bits,basic,basic*(1-s),first*(stop==='skip'?1:stop==='s'?s:1-s)]});
+  table('sortRows',rows);
+  const [,peer,required]=rows[combos.indexOf(counter)];
+  const formula='(R '+gate+' D)'+(stop==='skip'?'':stop==='s'?' AND S':' AND NOT S');
+  const verdict=peer===required?'같아 반례가 되지 않음':'달라 반례가 됨';
+  el('sortOut').textContent=counter+'에서 짝 식 '+peer+', 요구 '+required+' · '+verdict;
+  completed.sort=[['분류기 식과 전체 출력',formula+' / 000~111 → '+rows.map(row=>row[3]).join('')],['짝의 식 반례','RDS '+counter+' / 짝 식 '+peer+' / 요구 '+required+' / '+verdict]];
+};
+el('alarmRun').onclick=()=>{
+  if(!allSelected(['alarmGate'],'alarmOut'))return;
+  const g=value('alarmGate'),result=['00','01','10','11'].map(bits=>combine(g,...Array.from(bits,Number))).join('');
+  const text='U '+g+' V / 00·01·10·11 → '+result+' / 동시 입력의 요구 1, 내 식 '+result[3];
+  completed.alarm=[['두 센서 경보',text]];el('alarmOut').textContent=text;
+};
+// Only parse this classroom notation. No browser code is evaluated.
+function compile(text){
+  const tokens=text.toUpperCase().match(/AND|XOR|NOT|OR|[LRH()]|\S/g)||[];let pos=0;
+  function atom(){
+    const token=tokens[pos++];
+    if(token==='NOT'){const child=atom();return v=>1-child(v)}
+    if(token==='('){const tree=level(0);if(tokens[pos++]!==')')throw Error('닫는 괄호를 확인하세요.');return tree}
+    if(['L','R','H'].includes(token))return v=>v[token];
+    throw Error('L, R, H 또는 올바른 연산자를 사용하세요.');
+  }
+  const order=['OR','XOR','AND'];
+  function level(n){
+    if(n===order.length)return atom();
+    let left=level(n+1);
+    while(tokens[pos]===order[n]){pos++;const prev=left,right=level(n+1);left=v=>combine(order[n],prev(v),right(v))}
+    return left;
+  }
+  const tree=level(0);if(pos!==tokens.length)throw Error('연산자와 괄호의 위치를 확인하세요.');return tree;
+}
+el('transferRun').onclick=()=>{
+  const out=el('transferOut');
+  if(!allSelected(['expected','formula','g1','hin','g2'],'transferOut'))return;
+  const forecast=value('expected'),eq=value('formula'),g1=value('g1'),g2=value('g2'),hin=value('hin');
+  if(!/^[01]{8}$/.test(forecast)){out.textContent='예상 출력은 0 또는 1 여덟 자리입니다.';el('expected').focus();return}
+  let calc;try{calc=compile(eq)}catch(err){out.textContent=err.message;el('formula').focus();return}
+  const rows=combos.map((bits,i)=>{const [L,R,H]=Array.from(bits,Number),m=combine(g1,L,R);return [bits,forecast[i],Number((L||R)&&!H),calc({L,R,H}),m,combine(g2,m,hin==='H'?H:1-H)]});
+  table('transferRows',rows);
+  const mismatch=rows.filter(([,p,r,e,m,y])=>Number(p)!==r||e!==r||y!==r);
+  out.textContent=mismatch.length?'요구와 다른 행 '+mismatch.map(r=>r[0]).join(', ')+' · 예상·식·도면 열을 대조하세요.':'여덟 행 모두 예상·식·도면이 요구와 일치합니다.';
+  const diagram='M=L '+g1+' R, Y=M '+g2+' '+hin;
+  if(!firstRun)firstRun=forecast+' / '+eq+' / '+diagram;
+  completed.transfer=[['독립 첫 예상·초안',firstRun],['독립 최종 식과 논리도',eq+' / '+diagram],['LRH 000~111 검증','예상 '+forecast+' / 요구 '+rows.map(r=>r[2]).join('')+' / 식 Y '+rows.map(r=>r[3]).join('')+' / 도면 M '+rows.map(r=>r[4]).join('')+' / 도면 Y '+rows.map(r=>r[5]).join('')]];
+};
+function observationAnswers(){return [...completed.sort,...completed.alarm,...completed.transfer]}
+function ready(){
+  const missing=[['sort','분류기 조건'],['alarm','경보 네 조합'],['transfer','독립 과제 여덟 조합']].find(([stage])=>!completed[stage]);
+  if(missing){status.textContent=missing[1]+'을 먼저 시험하세요.';return false}
+  return true;
+}
+
+const filled=document.getElementById('filled');
+document.getElementById('print').onclick=()=>{document.body.classList.remove('filled-mode');window.print()};
+document.getElementById('printFilled').onclick=()=>{
+  const form=document.getElementById('answer-form');
+  if(!form.reportValidity() || !ready())return;
+  filled.querySelector('p').textContent=['cls','num','student'].map(name=>form.elements.namedItem(name).value.trim()).join(' · ');
+  const list=filled.querySelector('dl');list.replaceChildren();
+  for(const [name,values] of observationAnswers()){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=values;list.append(dt,dd)}
+  for(const input of form.querySelectorAll('textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+    const label=document.createElement('dt'), answer=document.createElement('dd');
+    label.textContent=input.dataset.label;answer.textContent=input.value.trim();list.append(label,answer);
+  }
+  document.body.classList.add('filled-mode');window.print();
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('filled-mode'));
+const form=document.getElementById('answer-form');
+const status=document.getElementById('status');
+form.oninput=e=>{e.target.setCustomValidity('');status.textContent=''};
+let previousContent='', id='';
+form.onsubmit=e=>{
+  e.preventDefault();
+  for(const input of form.querySelectorAll('input,textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+  }
+  if(!ready())return;
+  const value=key=>form.elements.namedItem(key).value.trim();
+  const answer={type:'practice-answer-v1',tool:form.dataset.tool,cls:value('cls'),num:value('num'),name:value('student'),task:form.dataset.task,
+    answers:[...observationAnswers().map(row=>row.join(' · ')),...Array.from(form.querySelectorAll('textarea'),input=>input.dataset.label+' · '+input.value.trim())]};
+  const content=JSON.stringify(answer);
+  if(content!==previousContent){id=crypto.randomUUID();previousContent=content}
+  answer.id=id;
+  const href=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=href;link.download=[answer.tool,answer.cls,answer.num,answer.name].join('_').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_')+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),2000);
+  status.textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+};
+</script></body></html>
