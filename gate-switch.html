@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>스위치 실험 진리표 · 디지털 논리 회로</title><style>:root{--accent:#195581}:root{--ink:#172d36;--line:#b4c4c8}*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:1rem/1.65 "맑은 고딕",system-ui,sans-serif}main{max-width:54rem;margin:auto;padding:1rem}header,section{border:1px solid var(--line);border-radius:.8rem;background:white;padding:clamp(1rem,3vw,1.7rem);margin-bottom:1rem}h1,h2,h3,p{margin:0 0 .55rem}h1{font-size:clamp(1.6rem,4vw,2.4rem)}h2{font-size:1.4rem}h3{font-size:1.08rem}a{color:var(--accent)}nav,.controls,.student{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}nav a,button{font:inherit;font-weight:650;background:white;color:var(--accent);border:1px solid var(--accent);border-radius:.45rem;padding:.4rem .7rem;cursor:pointer}button[type=submit]{background:var(--accent);color:white}button:disabled{opacity:.45;cursor:default}.slide,.source{background:#f0f5f5;padding:1rem;margin:.55rem 0 1rem;border-left:4px solid var(--accent)}.source p:last-child{margin-bottom:0}table{border-collapse:collapse;width:100%;margin:.3rem 0 .6rem}td,th{border:1px solid var(--line);padding:.18rem .4rem;text-align:left}caption{text-align:left;font-size:.88em}.student label{flex:1 1 6rem;min-width:0}label{display:block;font-weight:bold;margin:.6rem 0}label small{display:block;font-weight:normal}input,textarea{width:100%;max-width:100%;font:inherit;padding:.42rem;border:1px solid #80959a;border-radius:.35rem}textarea{display:block;min-height:4rem;resize:vertical}.paper{display:none}.sheet-list{padding-left:1.55rem}.sheet-list li{margin:.45rem 0}.course{font-weight:bold;color:var(--accent)}@page{size:A4 portrait;margin:12mm 15mm}@media print{body{background:white;font-size:9.5pt;line-height:1.3}main{padding:0}header,#slides,#assignment,button,.screen{display:none!important}#worksheet{border:0;margin:0;padding:0}.paper{display:block}.source{padding:2.5mm;margin:2mm 0 3mm;border:1px solid #8f9fa2}.source h3{font-size:10pt}h2{font-size:16pt}.sheet-list{margin:2mm 0}.sheet-list li{margin:1mm 0;break-inside:avoid}.sheet-list li:after{content:'';display:block;height:10mm;border-bottom:1px solid #819293}.source p{margin:1mm 0}td,th{padding:1mm}h3{margin:1mm 0}}
+#filled{display:none}@media print{body.filled-mode #worksheet{display:none}body.filled-mode #filled{display:block;border:0;padding:0}#filled dl{margin:0}#filled dt{font-weight:bold;color:var(--accent);border-bottom:1px solid #aaa;margin-top:2mm}#filled dd{margin:.8mm 0;white-space:normal;overflow-wrap:anywhere;line-height:1.4}#filled p{margin-bottom:2mm}}#experiment .bench{border:1px solid var(--line);padding:.8rem;margin-top:.7rem;background:#f0f5f8}#experiment select{font:inherit;padding:.4rem}button[aria-pressed=true]{background:#174d73;color:white}#experiment output{display:block;font-weight:bold;margin:.5rem 0}#experiment input{max-width:10rem}.grid-cells td,.grid-cells th{text-align:center}.grid-cells td{min-width:2rem}.grid-cells caption{margin:.5rem 0}.worksheet-lines li:after{height:8mm}@media print{#experiment{display:none!important}.grid-cells td{height:7mm}.sheet-list li:after{height:7mm}}</style></head>
+
+
+<body><main><header><a href="index.html">디지털논리회로 홈</a><p class="course">디지털 논리 회로 · 기존 1~2차시 · 학기 1~5주</p><h1>스위치 조합으로 논리 게이트 구별하기</h1><p>포장 작업대의 두 신호를 바꿔 표시등의 출력을 관찰하세요. 실험한 진리표로 이름이 가려진 게이트를 판별합니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#experiment">스위치 실험</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header><section id="slides"><h2>설명 슬라이드</h2>
+<article class="slide"><h3>1차시 · 스위치의 두 상태</h3><p>포장 작업대의 입력 A를 열림 0, 닫힘 1로 약속합니다. 출력등 Y는 꺼짐 0, 켜짐 1입니다. NOT(반전)은 한 입력을 뒤집습니다. A를 닫기 전과 후에 Y가 어떻게 바뀌는지 읽으세요.</p></article>
+<article class="slide"><h3>1차시 · 두 신호가 모두 필요할 때</h3><p>부품 두 개가 모두 도착했을 때만 준비등이 켜지는 모형입니다. AND(논리곱)는 두 입력이 모두 1일 때 1입니다. A를 고정하고 B를 0, 1로 바꾼 뒤 A를 바꾸면 네 가지 조합을 빠짐없이 만들 수 있습니다.</p></article>
+<article class="slide"><h3>2차시 · 둘 중 어느 쪽이든 도착하면</h3><p>두 자재함 중 하나라도 비면 알림등이 켜지는 모형에서 OR(논리합)를 사용합니다. 같은 00·01·10·11 순서로 스위치를 넣고, AND와 비교할 때 달라지는 행만 동그라미 치세요.</p></article>
+<article class="slide"><h3>2차시 · 정확히 한쪽만 켜질 때</h3><p>좌·우 중 한 방향만 선택했을 때 켜지는 모형입니다. XOR(배타적 논리합)는 두 입력이 다를 때만 1입니다. OR와 XOR가 한 신호만 켜진 경우에 같은 결과를 내면 어느 조합을 더 시험해야 하나요?</p></article>
+<article class="slide"><h3>2차시 · 숨은 게이트 판별하기</h3><p>이름이 가려진 회로의 후보는 AND·OR·XOR입니다. 입력 한 쌍을 넣고 출력과 맞지 않는 후보를 지우세요. 후보가 둘 남으면 두 후보의 예상 출력이 갈리는 새 조합을 고릅니다. 마지막에 시험한 입력·출력과 제외 이유를 함께 기록하세요.</p></article>
+<div class="controls"><button type="button" id="previous">이전 장</button><span id="position" aria-live="polite"></span><button type="button" id="next">다음 장</button></div></section>
+<section id="experiment"><h2>스위치 실험</h2><p>1주는 NOT, 2주는 AND 예측, 3주는 OR 비교, 4주는 XOR 관찰, 5주는 숨은 게이트 판별 순서로 진행할 수 있습니다.</p>
+<label for="prediction">AND 출력 먼저 예상하기<small>입력 00·01·10·11 순서로 0과 1 네 자리를 쓰세요. AND를 처음 관찰하면 예상값이 확정됩니다.</small></label><input id="prediction" maxlength="4" pattern="[01]{4}" placeholder="0 또는 1 네 자리" inputmode="numeric" autocomplete="off">
+<div class="bench"><label for="gate">관찰할 게이트</label><select id="gate"><option value="NOT">NOT · 반전</option><option>AND</option><option>OR</option><option>XOR</option><option value="숨은 게이트">숨은 게이트</option></select><p>버튼을 눌러 각 스위치를 열거나 닫으세요.</p><div class="controls"><button type="button" id="switchA" aria-pressed="false"></button><button type="button" id="switchB" aria-pressed="false"></button><button type="button" id="observe">출력 관찰·기록</button></div><output id="lamp" aria-live="polite"></output></div>
+<table class="grid-cells"><caption>관찰 기록 · 대시는 아직 시험하지 않은 칸입니다. NOT에는 B 입력이 없습니다.</caption><thead><tr><th>게이트</th><th>00</th><th>01</th><th>10</th><th>11</th></tr></thead><tbody id="rows"></tbody></table><p id="notrow"></p><p id="progress" role="status"></p></section>
+<section id="worksheet"><p class="course">디지털 논리 회로 · 1~2차시</p><h2>스위치 실험 진리표</h2><p class="paper">반 ______ 번호 ______ 이름 __________</p><p>열림·닫힘과 출력등의 0·1 약속을 먼저 정합니다. NOT는 A만 바꾸고, 나머지는 A와 B를 같은 순서로 바꿉니다. 숨은 게이트는 후보를 구별할 수 있는 행만 시험해도 됩니다.</p>
+<p><b>NOT</b>　A=0일 때 Y=______　 A=1일 때 Y=______</p><table class="grid-cells"><caption>입력 AB와 관찰한 출력 Y</caption><thead><tr><th>AB</th><th>AND 예상</th><th>AND 관찰</th><th>OR 관찰</th><th>XOR 관찰</th><th>숨은 게이트</th></tr></thead><tbody>
+<tr><th>00</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>01</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>10</th><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><th>11</th><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody></table><ol class="sheet-list worksheet-lines">
+<li><b>입력·출력 기호와 NOT</b>　스위치 열림·닫힘, 표시등 꺼짐·켜짐을 0·1로 나타내고 NOT 두 결과를 설명하세요.</li>
+<li><b>AND·OR·XOR 비교</b>　AND 예상과 관찰이 일치했는지 쓰세요. AND와 OR가 다른 두 행, OR와 XOR가 다른 한 행에서 각각 출력이 어떻게 달랐나요?</li>
+<li><b>숨은 게이트 판별</b>　입력과 출력 두 쌍 이상을 들어 배제한 후보와 남긴 게이트를 설명하세요.</li>
+</ol><button type="button" id="print">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>파일 과제</h2><p>스위치 실험에서 만든 예상값과 관찰표가 답안에 함께 담깁니다. NOT 2회, AND·OR·XOR 각각 네 조합, 숨은 게이트에서 서로 다른 두 조합 이상을 기록하세요.</p><form id="answer-form" data-tool="gateswitch" data-task="디지털 논리 회로 1~2차시 · 실험 진리표와 숨은 게이트 판별"><div class="student"><label>반<input required name="cls" maxlength="40"></label><label>번호<input required name="num" maxlength="40"></label><label>이름<input required name="student" maxlength="40"></label></div>
+<label for="notation">입력·출력 기호와 NOT<small>스위치 열림·닫힘, 표시등 꺼짐·켜짐을 0·1로 나타내고 NOT 두 결과를 설명하세요.</small></label><textarea id="notation" name="notation" data-label="입력·출력 기호와 NOT" maxlength="240" required></textarea>
+<label for="compare">AND·OR·XOR 비교<small>AND 예상과 관찰이 일치했는지 쓰세요. AND와 OR가 다른 두 행, OR와 XOR가 다른 한 행에서 각각 출력이 어떻게 달랐나요?</small></label><textarea id="compare" name="compare" data-label="AND·OR·XOR 비교" maxlength="240" required></textarea>
+<label for="mystery">숨은 게이트 판별<small>입력과 출력 두 쌍 이상을 들어 배제한 후보와 남긴 게이트를 설명하세요.</small></label><textarea id="mystery" name="mystery" data-label="숨은 게이트 판별" maxlength="240" required></textarea>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>스위치 실험 진리표 · 작성본</h2><p></p><dl></dl></section></main><script>
+
+
+const slides=Array.from(document.querySelectorAll('.slide'));
+let current=0;
+function show(index){
+  current=index;
+  slides.forEach((slide,i)=>slide.hidden=i!==current);
+  document.getElementById('previous').disabled=current===0;
+  document.getElementById('next').disabled=current===slides.length-1;
+  document.getElementById('position').textContent=(current+1)+' / '+slides.length;
+}
+document.getElementById('previous').onclick=()=>show(current-1);
+document.getElementById('next').onclick=()=>show(current+1);
+show(0);
+const gates=['AND','OR','XOR','숨은 게이트'];
+const allBits=['00','01','10','11'];
+const entries=new Map(['NOT',...gates].map(key=>[key,new Map()]));
+const gate=document.getElementById('gate');
+const predict=document.getElementById('prediction');
+const lamp=document.getElementById('lamp');
+const one=document.getElementById('switchA'), two=document.getElementById('switchB');
+let a=0,b=0;
+function drawControls(){
+  for(const [button,tag,bit] of [[one,'A',a],[two,'B',b]]){
+    button.textContent=tag+' '+(bit?'닫힘 1':'열림 0');
+    button.setAttribute('aria-pressed',String(Boolean(bit)));
+  }
+  two.disabled=gate.value==='NOT';
+  lamp.textContent='선택한 입력에서 출력을 관찰하세요.';
+}
+function series(kind){
+  const keys=kind==='NOT'?['0','1']:allBits;
+  return keys.map(bits=>entries.get(kind).has(bits)?entries.get(kind).get(bits):'—');
+}
+function showTrace(){
+  const body=document.getElementById('rows');body.replaceChildren();
+  for(const g of gates){
+    const tr=body.insertRow(),th=document.createElement('th');th.scope='row';th.textContent=g;tr.append(th);
+    for(const value of series(g))tr.insertCell().textContent=value;
+  }
+  document.getElementById('notrow').textContent='NOT · A가 0, 1일 때의 출력: '+series('NOT').join(' · ');
+  document.getElementById('progress').textContent='관찰한 입력 수　'+[...entries].map(([key,log])=>key+' '+log.size+'개').join(' / ');
+}
+one.onclick=()=>{a=1-a;drawControls()};
+two.onclick=()=>{b=1-b;drawControls()};
+gate.onchange=drawControls;
+predict.oninput=()=>predict.setCustomValidity('');
+document.getElementById('observe').onclick=()=>{
+  const kind=gate.value;
+  if(kind==='AND'){
+    if(!/^[01]{4}$/.test(predict.value)){predict.setCustomValidity('0과 1 네 자리로 먼저 예상하세요.');predict.reportValidity();predict.focus();return}
+    predict.readOnly=true;
+  }
+  const bits=kind==='NOT'?String(a):String(a)+b;
+  const output=kind==='NOT'?1-a:kind==='AND'?a*b:kind==='OR'?Math.max(a,b):Number(a!==b);
+  entries.get(kind).set(bits,output);showTrace();
+  lamp.textContent=kind+' 입력 '+bits+' → 출력 Y = '+output+' · '+(output?'표시등 켜짐':'표시등 꺼짐');
+};
+drawControls();showTrace();
+function observationAnswers(){
+  return [['AND 예상 (00·01·10·11)',predict.value],
+          ...[...entries.keys()].map(kind=>[kind+' 관찰 ('+(kind==='NOT'?'A=0·1':'00·01·10·11')+')',series(kind).join(' · ')])];
+}
+function ready(){
+  const need=[['NOT',2],['AND',4],['OR',4],['XOR',4],['숨은 게이트',2]];
+  for(const [key,count] of need){
+    if(entries.get(key).size<count){
+      status.textContent=key+'의 다른 입력을 더 관찰하세요. 필요한 조합 '+count+'개 중 '+entries.get(key).size+'개를 기록했습니다.';
+      gate.value=key;drawControls();gate.focus();return false;
+    }
+  }
+  return true;
+}
+
+const filled=document.getElementById('filled');
+document.getElementById('print').onclick=()=>{document.body.classList.remove('filled-mode');window.print()};
+document.getElementById('printFilled').onclick=()=>{
+  const form=document.getElementById('answer-form');
+  if(!form.reportValidity() || !ready())return;
+  filled.querySelector('p').textContent=['cls','num','student'].map(name=>form.elements.namedItem(name).value.trim()).join(' · ');
+  const list=filled.querySelector('dl');list.replaceChildren();
+  for(const [name,values] of observationAnswers()){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=name;dd.textContent=values;list.append(dt,dd)}
+  for(const input of form.querySelectorAll('textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+    const label=document.createElement('dt'), answer=document.createElement('dd');
+    label.textContent=input.dataset.label;answer.textContent=input.value.trim();list.append(label,answer);
+  }
+  document.body.classList.add('filled-mode');window.print();
+};
+window.addEventListener('afterprint',()=>document.body.classList.remove('filled-mode'));
+const form=document.getElementById('answer-form');
+const status=document.getElementById('status');
+form.oninput=e=>{e.target.setCustomValidity('');status.textContent=''};
+let previousContent='', id='';
+form.onsubmit=e=>{
+  e.preventDefault();
+  for(const input of form.querySelectorAll('input,textarea')){
+    if(!input.value.trim()){input.setCustomValidity('내용을 입력하세요.');input.reportValidity();return}
+  }
+  if(!ready())return;
+  const value=key=>form.elements.namedItem(key).value.trim();
+  const answer={type:'practice-answer-v1',tool:form.dataset.tool,cls:value('cls'),num:value('num'),name:value('student'),task:form.dataset.task,
+    answers:[...observationAnswers().map(row=>row.join(' · ')),...Array.from(form.querySelectorAll('textarea'),input=>input.dataset.label+' · '+input.value.trim())]};
+  const content=JSON.stringify(answer);
+  if(content!==previousContent){id=crypto.randomUUID();previousContent=content}
+  answer.id=id;
+  const href=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=href;link.download=[answer.tool,answer.cls,answer.num,answer.name].join('_').replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_')+'.json';
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(href),2000);
+  status.textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+};
+</script></body></html>
