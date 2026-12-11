@@ -30,7 +30,11 @@
   [...box.querySelectorAll('.slide')].forEach((s, i) => {
     const w = a + i; if (w > b) return;
     const h = s.querySelector('h3');
-    if (h && !/\d+\s*주/.test(h.textContent)) h.textContent = h.textContent.replace(/^(\d+차시)\s*·\s*/, '$1 · ' + w + '주 | ');
+    if (h) {   // 머리글을 「N주 · n차시 | 제목」으로 — 주 번호를 맨 앞에(작업표·이동 띠가 주로 찾는다)
+      const t = h.textContent;
+      if (/^\d+차시\s*·\s*\d+\s*주\s*\|/.test(t)) h.textContent = t.replace(/^(\d+차시)\s*·\s*(\d+\s*주)\s*\|/, '$2 · $1 |');
+      else if (!/\d+\s*주/.test(t)) h.textContent = t.replace(/^(\d+차시)\s*·\s*/, w + '주 · $1 | ');
+    }
     const ex = W.extra[w]; if (ex) s.before(mk(ex.h, ex.html));
     const d = W.demo[w]; if (d) s.after(mk(d.h, d.html));
   });
