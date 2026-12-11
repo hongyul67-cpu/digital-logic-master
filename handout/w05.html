@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5주 유인물 · 숨은 게이트 판별 기록 · 디지털 논리 회로</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-two{align-items:center}.hd .hd-page{justify-content:space-between}.hd td.hd-blank{min-width:9mm}.bk{white-space:nowrap}.roomy td,.roomy th{height:7.8mm}.hd .hd-ex>table{margin:.6mm 0}.hd .hd-q{margin-bottom:1mm}@media screen and (max-width:820px){.hd .hd-two{grid-template-columns:1fr!important}.hd figure{width:auto!important}}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../gate-switch.html?w=5#slides">5주 수업 슬라이드</a><a href="https://hongyul67-cpu.github.io/links-master/semester/digital-logic.html#w5">17주 작업표</a><a href="../gate-switch.html?w=5#experiment">실험</a><a href="../gate-switch.html?w=5#practice">확인 연습</a><a href="m1-plus.html">보충지</a><a href="../gate-switch.html?w=5#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">디지털 논리 회로 · 5주(9~10차시) · 유인물 · 모듈 1 「스위치 조합으로 논리 게이트 구별하기」</p>
+<h1>숨은 게이트 판별 기록</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 슬라이드 「숨은 게이트 판별하기」 → 「5주 시범」 · 배우기 Ⅱ 「기본 논리 게이트…」 세 게이트 비교<br><b>지난주에서 받는 값</b> 2주 AND, 3주 OR, 4주 XOR 관찰값을 1번 표에 옮깁니다.</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 이름표가 떨어진 게이트 상자의 시험 기록(후보는 AND·OR·XOR 셋뿐)</p>
+<div class="hd-two" style="grid-template-columns:1fr 1.8fr"><div><figure style="width:60mm;max-width:100%;margin:0 auto"><svg viewBox="0 0 240 70" role="img" aria-label="A와 B가 들어가고 Y가 나오는, 이름이 가려진 상자" font-size="14.8" fill="#111">
+<g fill="none" stroke="#1c2430" stroke-width="2.2"><path d="M34 23L84 23"/><path d="M34 47L84 47"/><path d="M154 35L206 35"/></g>
+<rect fill="#fff" stroke="#1c2430" stroke-width="2.4" stroke-linejoin="round" x="84" y="11" width="70" height="48" rx="4"/><text x="119" y="42" text-anchor="middle" font-weight="700">?</text>
+<text x="27" y="28" text-anchor="end" font-weight="700">A</text>
+<text x="27" y="52" text-anchor="end" font-weight="700">B</text>
+<text x="213" y="40" font-weight="700">Y</text></svg></figure></div><div><table><colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup><thead><tr><th class="c">상자</th><th class="c">첫 시험 AB → Y</th><th class="c">둘째 시험 AB → Y</th></tr></thead><tbody><tr><th class="c">가</th><td class="c">01 → 0</td><td class="c">하지 않음</td></tr><tr><th class="c">나</th><td class="c">10 → 1</td><td class="c">11 → 1</td></tr><tr><th class="c">다</th><td class="c">00 → 0</td><td class="c">11 → 0</td></tr></tbody></table></div></div></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>2~4주 관찰값을 옮겨 후보표를 만드세요. <em class="hd-kind">빈칸</em></h2>
+<table><colgroup><col style="width:28%"><col style="width:18%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr><th class="c">후보</th><th class="c">00</th><th class="c">01</th><th class="c">10</th><th class="c">11</th></tr></thead><tbody><tr><th class="c">AND</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><th class="c">OR</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><th class="c">XOR</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">2</span>세 후보의 출력이 모두 같아서 시험해도 소용없는 조합을 쓰세요. <span class="bk">(　　　　)</span> <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">3</span>OR와 XOR를 갈라 주는 조합의 세로줄 전체를 1번 표에서 굵게 두르세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — 상자 가의 이름 찾기 <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:18%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:22%"></colgroup><thead><tr><th class="c">시험</th><th class="c">AND는?</th><th class="c">OR는?</th><th class="c">XOR는?</th><th class="c">남은 후보</th></tr></thead><tbody><tr><td class="c">01 → 0</td><td class="c">0 — 맞음</td><td class="c">1 — 지움</td><td class="c">1 — 지움</td><td class="c">AND 하나 → 끝</td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>예제처럼 상자 나를 판별하세요. 맞으면 「맞음」, 아니면 「지움」이라고 씁니다. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:18%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:22%"></colgroup><thead><tr><th class="c">시험</th><th class="c">AND는?</th><th class="c">OR는?</th><th class="c">XOR는?</th><th class="c">남은 후보</th></tr></thead><tbody><tr><td class="c">10 → 1</td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><td class="c">11 → 1</td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>상자 다를 판별하세요. 첫 시험이 후보를 하나도 못 지운 까닭도 쓰세요. 상자 다 = <span class="bk">(　　　　)</span> <em class="hd-kind">따라 풀기</em></h2>
+<div class="hd-lines"><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>새 상자를 가장 적은 횟수로 알아내는 시험 순서를 만드세요. 첫 조합, 그 결과가 0일 때와 1일 때 각각 다음에 할 일을 쓰세요. <em class="hd-kind">혼자 풀기</em></h2>
+<table><colgroup><col style="width:12%"><col style="width:12%"><col style="width:14%"><col style="width:24%"><col style="width:14%"><col style="width:24%"></colgroup><tbody><tr><th class="c">첫 조합</th><td class="hd-blank"></td><th class="c">결과 0이면</th><td class="hd-blank"></td><th class="c">결과 1이면</th><td class="hd-blank"></td></tr></tbody></table><div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p><span class="bk">(　　)</span> 후보가 하나만 남으면 나머지 조합을 안 넣어도 이름을 말할 수 있다.<br><span class="bk">(　　)</span> 어떤 순서로 시험해도 00을 꼭 넣어야 한다.</p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 실험의 「숨은 게이트」를 7번 순서로 시험해 「숨은 게이트 판별」에 쓰고, 1주 표 → 「입력·출력 기호와 NOT」, 3·4주 ○ 줄 → 「AND·OR·XOR 비교」에 옮겨 냅니다.</p>
+<p><b>다음 주(6주)</b> 게이트 두 개를 잇습니다. 두 게이트 사이의 선에 이름을 붙입니다.</p></footer>
+</article>
+</body></html>

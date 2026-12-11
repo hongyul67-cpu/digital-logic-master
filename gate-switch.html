@@ -29,7 +29,8 @@
 <label for="notation">입력·출력 기호와 NOT<small>스위치 열림·닫힘, 표시등 꺼짐·켜짐을 0·1로 나타내고 NOT 두 결과를 설명하세요.</small></label><textarea id="notation" name="notation" data-label="입력·출력 기호와 NOT" maxlength="240" required></textarea>
 <label for="compare">AND·OR·XOR 비교<small>AND 예상과 관찰이 일치했는지 쓰세요. AND와 OR가 다른 두 행, OR와 XOR가 다른 한 행에서 각각 출력이 어떻게 달랐나요?</small></label><textarea id="compare" name="compare" data-label="AND·OR·XOR 비교" maxlength="240" required></textarea>
 <label for="mystery">숨은 게이트 판별<small>입력과 출력 두 쌍 이상을 들어 배제한 후보와 남긴 게이트를 설명하세요.</small></label><textarea id="mystery" name="mystery" data-label="숨은 게이트 판별" maxlength="240" required></textarea>
-<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>스위치 실험 진리표 · 작성본</h2><p></p><dl></dl></section></main><script>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>스위치 실험 진리표 · 작성본</h2><p></p><dl></dl></section></main><script src="logic-weeks.js"></script><script src="logic-weeks-view.js"></script>
+<script>
 
 
 const slides=Array.from(document.querySelectorAll('.slide'));
@@ -144,4 +145,4 @@ form.onsubmit=e=>{
   status.textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
 };
 </script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
-</body></html>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>

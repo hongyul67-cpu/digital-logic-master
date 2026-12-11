@@ -55,7 +55,8 @@
 <label for="meaning">분류기의 입력 약속과 식<small>R·D·S 각각 1의 뜻과 0의 뜻을 적고, 기본 조건과 정지 조건이 식에서 어떻게 결합되는지 쓰세요.</small></label><textarea id="meaning" name="meaning" data-label="분류기의 입력 약속과 식" maxlength="240" required></textarea>
 <label for="revision">경보와 짝의 반례<small>경보의 두 센서가 동시에 1일 때 결과를 설명하세요. 분류기에서 고른 반례 입력, 짝 식의 출력, 요구 출력과 수정 이유를 적으세요.</small></label><textarea id="revision" name="revision" data-label="경보와 짝의 반례" maxlength="240" required></textarea>
 <label for="evidence">새 설비의 검증 근거<small>자재함의 식과 도면을 시험하고 대표 입력의 M·Y를 비교하세요. 첫 예상이나 초안에서 수정한 점 또는 여덟 행이 맞는지 검산한 방법을 쓰세요.</small></label><textarea id="evidence" name="evidence" data-label="새 설비의 검증 근거" maxlength="240" required></textarea>
-<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>동작 조건표와 논리식 · 작성본</h2><p></p><dl></dl></section></main><script>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>동작 조건표와 논리식 · 작성본</h2><p></p><dl></dl></section></main><script src="logic-weeks.js"></script><script src="logic-weeks-view.js"></script>
+<script>
 
 
 
@@ -194,4 +195,4 @@ form.onsubmit=e=>{
   status.textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
 };
 </script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
-</body></html>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>

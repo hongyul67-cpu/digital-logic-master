@@ -34,7 +34,8 @@
 <label for="lines">입력에서 출력까지<small>회로 P에서 G1의 입력과 출력, G2의 두 입력과 출력을 A·B·M·Y 이름으로 설명하세요. 예상과 실행이 다르면 처음 다른 선을, 모두 같으면 검산한 행을 쓰세요.</small></label><textarea id="lines" name="lines" data-label="입력에서 출력까지" maxlength="240" required></textarea>
 <label for="paths">회로 P·Q의 경로 비교<small>같은 입력에서 Y는 같지만 M이 달랐던 행 하나를 고르세요. 두 회로의 M과 Y, 게이트 순서를 적으세요.</small></label><textarea id="paths" name="paths" data-label="회로 P·Q의 경로 비교" maxlength="240" required></textarea>
 <label for="repairnote">반전 누락과 수정 근거<small>복사 도면에서 처음 어긋난 게이트를 짚으세요. 선택한 같은 입력의 수정 전·후 M과 Y를 써서 정본과 다시 비교하세요.</small></label><textarea id="repairnote" name="repairnote" data-label="반전 누락과 수정 근거" maxlength="240" required></textarea>
-<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>예측·실행 비교 논리도 · 작성본</h2><p></p><dl></dl></section></main><script>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>예측·실행 비교 논리도 · 작성본</h2><p></p><dl></dl></section></main><script src="logic-weeks.js"></script><script src="logic-weeks-view.js"></script>
+<script>
 
 
 
@@ -167,4 +168,4 @@ form.onsubmit=e=>{
   status.textContent='답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
 };
 </script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
-</body></html>
+<script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script></body></html>

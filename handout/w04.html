@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4주 유인물 · XOR 실험 진리표 · 디지털 논리 회로</title>
+<link rel="stylesheet" href="https://hongyul67-cpu.github.io/links/handout.css">
+<style>.hd .hd-two{align-items:center}.hd .hd-page{justify-content:space-between}.hd td.hd-blank{min-width:9mm}.bk{white-space:nowrap}.roomy td,.roomy th{height:7.8mm}.hd .hd-ex>table{margin:.6mm 0}.hd .hd-q{margin-bottom:1mm}@media screen and (max-width:820px){.hd .hd-two{grid-template-columns:1fr!important}.hd figure{width:auto!important}}</style></head>
+<body class="hd">
+<nav class="hd-bar" aria-label="유인물 이동"><a href="../gate-switch.html?w=4#slides">4주 수업 슬라이드</a><a href="https://hongyul67-cpu.github.io/links-master/semester/digital-logic.html#w4">17주 작업표</a><a href="../gate-switch.html?w=4#experiment">실험</a><a href="../gate-switch.html?w=4#practice">확인 연습</a><a href="m1-plus.html">보충지</a><a href="../gate-switch.html?w=4#assignment">파일 과제</a><a href="../index.html">과목 홈</a><button type="button" onclick="print()">A4 인쇄</button></nav>
+<article class="hd-page">
+<header class="hd-head"><p class="hd-course">디지털 논리 회로 · 4주(7~8차시) · 유인물 · 모듈 1 「스위치 조합으로 논리 게이트 구별하기」</p>
+<h1>XOR 실험 진리표</h1><p class="hd-who">반<span></span>번호<span></span>이름<span class="name"></span></p></header>
+<p class="hd-link"><b>오늘 볼 것</b> 슬라이드 「정확히 한쪽만 켜질 때」 → 「4주 시범」 · 배우기 Ⅱ 「기본 논리 게이트…」의 XOR(배타적 논리합)<br><b>지난주에서 받는 값</b> 3주 5번의 OR 관찰값 네 개를 아래 5번 표에 옮깁니다.</p>
+<section class="hd-ref" aria-label="받는 자료"><p class="hd-cap">받는 자료 · 좌(A)·우(B) 가운데 한 방향만 골라야 켜지는 이송 표시등 Y(수업용)</p>
+<div class="hd-two" style="grid-template-columns:1fr 1.8fr"><div><figure style="width:58mm;max-width:100%;margin:0 auto"><svg viewBox="0 0 190 66" role="img" aria-label="A와 B가 들어가고 Y가 나오는 XOR 게이트" font-size="14" fill="#111">
+<g fill="none" stroke="#1c2430" stroke-width="2.2"><path d="M34 22L71.5 22"/><path d="M34 46L71.5 46"/><path d="M128 34L156 34"/></g>
+<path fill="#fff" stroke="#1c2430" stroke-width="2.4" stroke-linejoin="round" d="M74 11Q88 34 74 57Q110 56 128 34Q110 12 74 11Z"/><path fill="none" stroke="#1c2430" stroke-width="2.4" d="M66 11Q80 34 66 57"/>
+<text x="27" y="27" text-anchor="end" font-weight="700">A</text>
+<text x="27" y="51" text-anchor="end" font-weight="700">B</text>
+<text x="163" y="39" font-weight="700">Y</text></svg><figcaption>XOR 게이트 · OR 뒤에 선이 하나 더</figcaption></figure></div><div><figure style="width:96mm;max-width:100%;margin:0 auto"><svg viewBox="0 0 440 132" role="img" aria-label="위 가지는 A의 a접점과 B의 b접점, 아래 가지는 A의 b접점과 B의 a접점이 이어진 회로" font-size="16.9" fill="#111">
+<g stroke="#1c2430" stroke-width="3"><path d="M22 8V126M418 8V126"/></g>
+<path stroke="#1c2430" stroke-width="2.2" d="M22 34L46 34"/>
+<path stroke="#1c2430" stroke-width="2.2" d="M46 34.0L72 34.0"/>
+<path stroke="#1c2430" stroke-width="2.4" fill="none" d="M72 34.0H86L115 19.0M118 34.0H132"/><text x="102" y="56" text-anchor="middle">A(a)</text>
+<path stroke="#1c2430" stroke-width="2.2" d="M132 34.0L158 34.0"/>
+<path stroke="#1c2430" stroke-width="2.2" d="M158 34.0L184 34.0"/>
+<path stroke="#1c2430" stroke-width="2.4" fill="none" d="M184 34.0H198L234 22.0M230 20.0V34.0H244"/><text x="214" y="56" text-anchor="middle">B(b)</text>
+<path stroke="#1c2430" stroke-width="2.2" d="M244 34.0L270 34.0"/>
+<path stroke="#1c2430" stroke-width="2.2" d="M270 34.0L278 34.0"/>
+<path stroke="#1c2430" stroke-width="2.2" d="M46 96.9L72 96.9"/>
+<path stroke="#1c2430" stroke-width="2.4" fill="none" d="M72 96.9H86L122 84.9M118 82.9V96.9H132"/><text x="102" y="119" text-anchor="middle">A(b)</text>
+<path stroke="#1c2430" stroke-width="2.2" d="M132 96.9L158 96.9"/>
+<path stroke="#1c2430" stroke-width="2.2" d="M158 96.9L184 96.9"/>
+<path stroke="#1c2430" stroke-width="2.4" fill="none" d="M184 96.9H198L227 81.9M230 96.9H244"/><text x="214" y="119" text-anchor="middle">B(a)</text>
+<path stroke="#1c2430" stroke-width="2.2" d="M244 96.9L270 96.9"/>
+<path stroke="#1c2430" stroke-width="2.2" d="M270 96.9L278 96.9"/>
+<path stroke="#1c2430" stroke-width="2.2" d="M46 34L46 96.9"/>
+<path stroke="#1c2430" stroke-width="2.2" d="M278 34L278 96.9"/>
+<circle cx="46" cy="34" r="4"/>
+<circle cx="278" cy="34" r="4"/>
+<path stroke="#1c2430" stroke-width="2.2" d="M278 34L343 34"/>
+<path stroke="#1c2430" stroke-width="2.2" d="M381 34L418 34"/>
+<circle cx="362" cy="34" r="19" fill="#fff" stroke="#1c2430" stroke-width="2.4"/><text x="362" y="40" text-anchor="middle" font-weight="700">Y</text></svg><figcaption>같은 일을 하는 접점 회로 · a접점 1, b접점 0일 때 붙음</figcaption></figure></div></div></section>
+<section class="hd-q"><h2><span class="hd-n">1</span>XOR는 두 입력이 서로 <span class="bk">(　　　　)</span> 때만 1이고, 두 입력이 같으면 <span class="bk">(　　　)</span>입니다. <em class="hd-kind">빈칸</em></h2>
+</section>
+<section class="hd-q"><h2><span class="hd-n">2</span>게이트 그림의 이름을 쓰세요. <em class="hd-kind">짝짓기</em></h2>
+<table><colgroup><col style="width:19%"><col style="width:14%"><col style="width:19%"><col style="width:14%"><col style="width:19%"><col style="width:15%"></colgroup><tbody><tr><td class="c"><figure style="width:34mm;max-width:100%;margin:0 auto"><svg viewBox="0 0 190 66" role="img" aria-label="이름을 맞힐 게이트" font-size="20.7" fill="#111">
+<g fill="none" stroke="#1c2430" stroke-width="2.2"><path d="M34 22L71.5 22"/><path d="M34 46L71.5 46"/><path d="M124 34L156 34"/></g>
+<path fill="#fff" stroke="#1c2430" stroke-width="2.4" stroke-linejoin="round" d="M66 11Q80 34 66 57Q102 56 124 34Q102 12 66 11Z"/>
+<text x="27" y="29" text-anchor="end" font-weight="700">A</text>
+<text x="27" y="53" text-anchor="end" font-weight="700">B</text>
+<text x="163" y="41" font-weight="700">Y</text></svg></figure></td><td class="hd-blank"></td><td class="c"><figure style="width:34mm;max-width:100%;margin:0 auto"><svg viewBox="0 0 190 66" role="img" aria-label="이름을 맞힐 게이트" font-size="20.7" fill="#111">
+<g fill="none" stroke="#1c2430" stroke-width="2.2"><path d="M34 22L71.5 22"/><path d="M34 46L71.5 46"/><path d="M128 34L156 34"/></g>
+<path fill="#fff" stroke="#1c2430" stroke-width="2.4" stroke-linejoin="round" d="M74 11Q88 34 74 57Q110 56 128 34Q110 12 74 11Z"/><path fill="none" stroke="#1c2430" stroke-width="2.4" d="M66 11Q80 34 66 57"/>
+<text x="27" y="29" text-anchor="end" font-weight="700">A</text>
+<text x="27" y="53" text-anchor="end" font-weight="700">B</text>
+<text x="163" y="41" font-weight="700">Y</text></svg></figure></td><td class="hd-blank"></td><td class="c"><figure style="width:34mm;max-width:100%;margin:0 auto"><svg viewBox="0 0 190 66" role="img" aria-label="이름을 맞힐 게이트" font-size="20.7" fill="#111">
+<g fill="none" stroke="#1c2430" stroke-width="2.2"><path d="M34 22L66 22"/><path d="M34 46L66 46"/><path d="M120 34L156 34"/></g>
+<path fill="#fff" stroke="#1c2430" stroke-width="2.4" stroke-linejoin="round" d="M66 11H97A23 23 0 0 1 97 57H66Z"/>
+<text x="27" y="29" text-anchor="end" font-weight="700">A</text>
+<text x="27" y="53" text-anchor="end" font-weight="700">B</text>
+<text x="163" y="41" font-weight="700">Y</text></svg></figure></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">3</span>접점 회로에서 A=1, B=0일 때 전기가 지나는 가지(위·아래 중 하나)에 ○를 하세요. <em class="hd-kind">표시</em></h2>
+</section>
+<section class="hd-q hd-ex"><h2><span class="hd-n">4</span>예제 — 왼쪽 문 P와 오른쪽 문 Q가 어긋났는지(한쪽만 열림) 알리는 표시등 Z <em class="hd-kind">풀이를 다 보여 줌</em></h2>
+<table><colgroup><col style="width:10%"><col style="width:10%"><col style="width:28%"><col style="width:24%"><col style="width:28%"></colgroup><thead><tr><th class="c">P</th><th class="c">Q</th><th class="c">서로 다른가?</th><th class="c">XOR 출력 Z</th><th class="c">같은 입력의 OR</th></tr></thead><tbody><tr><td class="c">1</td><td class="c">0</td><td class="c">다르다</td><td class="c">1</td><td class="c">1 (같은 값)</td></tr><tr><td class="c">0</td><td class="c">0</td><td class="c">같다</td><td class="c">0</td><td class="c">0 (같은 값)</td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">5</span>3주 OR 값을 옮기고 XOR를 예상·관찰하세요. OR와 다른 줄에 ○를 하세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th class="c">입력 AB</th><th class="c">OR(3주 값)</th><th class="c">XOR 예상</th><th class="c">XOR 관찰</th><th class="c">다르면 ○</th></tr></thead><tbody><tr><th class="c">00</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><th class="c">01</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><th class="c">10</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr><tr><th class="c">11</th><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">6</span>통로등은 양 끝 스위치 S1·S2의 XOR입니다. 차례로 바꿀 때 등의 값을 쓰세요. <em class="hd-kind">따라 풀기</em></h2>
+<table><colgroup><col style="width:20%"><col style="width:14%"><col style="width:17%"><col style="width:17%"><col style="width:16%"><col style="width:16%"></colgroup><tbody><tr><th class="c">스위치 S1 S2</th><td class="c">처음 00</td><td class="c">S1 바꿈 → 10</td><td class="c">S2 바꿈 → 11</td><td class="c">S1 바꿈 → 01</td><td class="c">S2 바꿈 → 00</td></tr><tr><th class="c">통로등</th><td class="c">0</td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td><td class="hd-blank"></td></tr></tbody></table></section>
+<section class="hd-q"><h2><span class="hd-n">7</span>이송 표시등에 OR를 잘못 달았습니다. 좌·우가 동시에 눌렸을 때 무엇이 잘못되는지, 5번의 어느 줄로 찾아낼 수 있는지 쓰세요. <em class="hd-kind">혼자 풀기</em></h2>
+<div class="hd-lines"><i></i><i></i></div></section>
+<section class="hd-q"><h2><span class="hd-n">8</span>맞으면 ○, 틀리면 × 하세요. <em class="hd-kind">확인</em></h2>
+<p><span class="bk">(　　)</span> 「하나라도」와 「정확히 하나」는 같은 뜻이다.　　<span class="bk">(　　)</span> XOR에서 한 입력만 바꾸면 출력이 꼭 바뀐다.</p></section>
+<footer class="hd-foot"><p><b>파일 과제</b> 5번의 ○ 한 줄은 5주에 내는 「AND·OR·XOR 비교」 칸의 뒷부분입니다.</p>
+<p><b>다음 주(5주)</b> 2~4주 표 세 개로 이름이 가려진 게이트를 알아맞힙니다. 세 장을 모두 가져오세요.</p></footer>
+</article>
+</body></html>
