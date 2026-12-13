@@ -20,12 +20,21 @@
     + '#practice .wk-q{border-top:1px solid var(--line);padding-top:.6rem;margin-top:.6rem}#practice .wk-q.now{background:#f0f5f8;border-radius:.4rem;padding:.6rem}'
     + '#practice .row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}#practice button.ok{background:#1d6b3a;color:#fff;border-color:#1d6b3a;opacity:1}#practice button.no{background:#a33;color:#fff;border-color:#a33;opacity:1}'
     + '@media (max-width:820px){.slide.wk .hd-two{grid-template-columns:1fr!important}.slide.wk figure{width:auto!important}.slide.wk .wk-ref,.slide.wk .wk-ex{overflow-x:auto}.slide.wk table:has(tr>:nth-child(8)) :is(td,th){padding:.3rem .1rem;font-size:.82rem;min-width:0}}'
+    + '.wk-swipe{display:none}@media screen and (max-width:760px){.slide.wk .wk-swipe.on{display:block;margin:.2rem 0;font-size:.85rem;color:#4a5f68}'
+    + '.slide.wk .wk-wide.wk-over{overflow-x:auto;padding-bottom:.3rem}.slide.wk .wk-wide.wk-over svg{width:var(--ww);max-width:none}}'
     + '@media print{#practice,.wk-links,.wk-sheets{display:none!important}}';
   document.head.append(css);
 
+  /* A4 폭으로 그린 그림은 폰 폭에 맞추면 글자가 6px 안팎이 된다 → 폰에서는 읽을 크기로 두고, 자리보다 넓으면 그림만 옆으로 밀어 본다 */
+  const wideFigs = s => s.querySelectorAll('figure').forEach(f => {
+    const g = f.querySelector('svg'), vb = g && g.viewBox.baseVal.width; if (!g || vb < 600) return;
+    const w = Math.round(vb * .914); f.classList.add('wk-wide'); f.style.setProperty('--ww', w + 'px');
+    const p = document.createElement('p'); p.className = 'wk-swipe'; p.textContent = '↔ 그림을 옆으로 밀어 끝까지 보세요.'; f.before(p);
+    new ResizeObserver(() => { if (f.clientWidth) { const o = f.clientWidth < w - 1; f.classList.toggle('wk-over', o); p.classList.toggle('on', o); } }).observe(f);
+  });
   const mk = (h, html) => {
     const s = document.createElement('article'); s.className = 'slide wk';
-    s.innerHTML = '<h3></h3>' + html; s.querySelector('h3').textContent = h; return s;
+    s.innerHTML = '<h3></h3>' + html; s.querySelector('h3').textContent = h; wideFigs(s); return s;
   };
   [...box.querySelectorAll('.slide')].forEach((s, i) => {
     const w = a + i; if (w > b) return;
