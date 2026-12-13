@@ -19,7 +19,7 @@
     + '.wk-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}.wk-sheets a{white-space:nowrap}'
     + '#practice .wk-q{border-top:1px solid var(--line);padding-top:.6rem;margin-top:.6rem}#practice .wk-q.now{background:#f0f5f8;border-radius:.4rem;padding:.6rem}'
     + '#practice .row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}#practice button.ok{background:#1d6b3a;color:#fff;border-color:#1d6b3a;opacity:1}#practice button.no{background:#a33;color:#fff;border-color:#a33;opacity:1}'
-    + '@media (max-width:820px){.slide.wk .hd-two{grid-template-columns:1fr!important}.slide.wk figure{width:auto!important}}'
+    + '@media (max-width:820px){.slide.wk .hd-two{grid-template-columns:1fr!important}.slide.wk figure{width:auto!important}.slide.wk .wk-ref,.slide.wk .wk-ex{overflow-x:auto}.slide.wk table:has(tr>:nth-child(8)) :is(td,th){padding:.3rem .1rem;font-size:.82rem;min-width:0}}'
     + '@media print{#practice,.wk-links,.wk-sheets{display:none!important}}';
   document.head.append(css);
 
