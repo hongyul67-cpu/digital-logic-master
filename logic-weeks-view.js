@@ -32,20 +32,22 @@
     const p = document.createElement('p'); p.className = 'wk-swipe'; p.textContent = '↔ 그림을 옆으로 밀어 끝까지 보세요.'; f.before(p);
     new ResizeObserver(() => { if (f.clientWidth) { const o = f.clientWidth < w - 1; f.classList.toggle('wk-over', o); p.classList.toggle('on', o); } }).observe(f);
   });
-  const mk = (h, html) => {
-    const s = document.createElement('article'); s.className = 'slide wk';
+  const fileId=location.pathname.split('/').pop().replace(/\.html$/, '');
+  const mk = (h, html, key) => {
+    const s = document.createElement('article'); s.className = 'slide wk'; s.dataset.sourceSlide=key;
     s.innerHTML = '<h3></h3>' + html; s.querySelector('h3').textContent = h; wideFigs(s); return s;
   };
   [...box.querySelectorAll('.slide')].forEach((s, i) => {
     const w = a + i; if (w > b) return;
+    s.dataset.sourceSlide=fileId+'-lesson-'+w;
     const h = s.querySelector('h3');
     if (h) {   // 머리글을 「N주 · n차시 | 제목」으로 — 주 번호를 맨 앞에(작업표·이동 띠가 주로 찾는다)
       const t = h.textContent;
       if (/^\d+차시\s*·\s*\d+\s*주\s*\|/.test(t)) h.textContent = t.replace(/^(\d+차시)\s*·\s*(\d+\s*주)\s*\|/, '$2 · $1 |');
       else if (!/\d+\s*주/.test(t)) h.textContent = t.replace(/^(\d+차시)\s*·\s*/, w + '주 · $1 | ');
     }
-    const ex = W.extra[w]; if (ex) s.before(mk(ex.h, ex.html));
-    const d = W.demo[w]; if (d) s.after(mk(d.h, d.html));
+    const ex = W.extra[w]; if (ex) s.before(mk(ex.h, ex.html,fileId+'-extra-'+w));
+    const d = W.demo[w]; if (d) s.after(mk(d.h, d.html,fileId+'-demo-'+w));
   });
 
   const strip = document.createElement('nav'); strip.className = 'wk-links'; strip.setAttribute('aria-label', '이번 주 자료');
