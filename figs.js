@@ -171,7 +171,7 @@ var FIGS = (function () {
     } },
 
   'volt-level': { cards: ['디지털 정보의 표현 — 전압·비트·A/D 변환'],
-    cap: '디지털 시스템의 입출력 전압 — 입력 쪽 범위가 더 넓어 잡음이 섞여도 같은 값으로 읽는다',
+    cap: '디지털 시스템의 입출력 전압 — 입력 쪽 범위가 더 넓어 허용 잡음 여유 안에서 같은 값으로 읽는다',
     draw: function () {
       var X = function (v) { return 90 + v * 72; }, s = '';
       var rows = [['출력 신호', 44, 0.4, 2.7], ['입력 신호', 112, 0.8, 2.0]];
@@ -857,7 +857,7 @@ var FIGS = (function () {
     } },
 
   'clk-rs': { cards: ['클록형 RS 래치 — 래치와 플립플롭의 갈림길'],
-    cap: '클록형 RS 래치(RS 플립플롭) — R, S 를 클록 펄스와 AND 로 묶어 클록이 있을 때만 작동한다',
+    cap: '게이트형 RS 래치 — 허용 신호가 1인 동안 R, S가 두 AND를 통과한다',
     draw: function () {
       var s = '', a1 = gate('and', 100, 70, { ans: 1 }), a2 = gate('and', 100, 170, { ans: 1 }), n1 = gate('nor', 250, 80), n2 = gate('nor', 250, 160);
       s += box(236, 40, 190, 160, { fill: 'none', c: C.sub, r: 10, w: 1.2, dash: '6 4' }) + t(420, 30, 'RS 래치', { a: 'e', size: 13, b: 1, c: C.sub });
@@ -875,7 +875,7 @@ var FIGS = (function () {
     } },
 
   'clk-edge': { cards: ['클록형 RS 래치 — 래치와 플립플롭의 갈림길'],
-    cap: '클록 단자에 동그라미가 없으면 상승 에지, 있으면 하강 에지에 작동한다',
+    cap: '에지 동작을 뜻하는 삼각형 앞에 원이 없으면 상승, 있으면 하강 에지에 작동한다',
     draw: function () {
       var s = line(240, 14, 240, 214, { c: C.edge, w: 1.4, dash: '6 5' });
       [[120, 'c', '상승 에지', C.red], [360, 'n', '하강 에지', C.blue]].forEach(function (d) {
@@ -956,7 +956,7 @@ var FIGS = (function () {
       s += t(142, 50, '처음', { a: 'e', size: 13, c: C.sub }) + cells(50, ['4', '3', '2', '1'], []);
       s += t(142, 118, '1번 뒤', { a: 'e', size: 13, c: C.sub }) + cells(118, ['새', '4', '3', '2'], [C.greenL]);
       s += shifts(50, 118);
-      s += arrow(X[3] + 30, 72, 372, 104, { c: C.red, w: 1.8, head: 9 }) + t(380, 106, '1 삭제', { b: 1, size: 15, c: C.red, ans: 1 });
+      s += arrow(X[3] + 30, 72, 372, 104, { c: C.red, w: 1.8, head: 9 }) + t(380, 106, '1 나감', { b: 1, size: 15, c: C.red, ans: 1 });
       s += t(380, 132, '새 값 기록', { size: 13, c: C.green, b: 1 });
       s += line(16, 152, 464, 152, { c: C.edge, w: 1.4, dash: '6 5' });
       s += t(20, 186, '순환', { b: 1, size: 17, c: C.orange }) + t(20, 208, '(오른쪽)', { size: 13, c: C.sub });
