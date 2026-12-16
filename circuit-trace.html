@@ -19,7 +19,7 @@
 <fieldset class="bench"><legend>2. 정비 도면의 반전 표시 복원하기</legend><p>정비 도면은 P에서 반전 표시가 빠져 G1이 A를 그대로 M에 보내고, G2는 M과 B를 AND로 묶습니다. 정본 P와 같은 입력에서 비교한 뒤 표시를 한 곳에 복원하세요.</p><div class="controls"><label for="repairbits">재시험 입력 AB <select id="repairbits"><option>00</option><option>01</option><option>10</option><option>11</option></select></label><button type="button" id="before">정비 도면 시험</button></div><output id="original" aria-live="polite"></output>
 <label for="place">반전을 추가할 위치 <select id="place"><option value="">선택</option><option value="G1">G1 출력 M</option><option value="G2">G2 출력 Y</option></select></label><button type="button" id="retest">복원 후 재시험</button><output id="repaired" aria-live="polite"></output></fieldset></section>
 <section id="worksheet"><p class="course">디지털 논리 회로 · 3~5차시</p><h2>예측·실행 비교 논리도</h2><p class="paper">반 ______ 번호 ______ 이름 __________</p>
-<p><b>P</b>　A → G1(NOT) → M,　M·B → G2(AND) → Y<br><b>Q</b>　A·B → G1(AND) → M,　M → G2(NOT) → Y</p><p>각 칸에는 중간선 M과 최종 출력 Y를 순서대로 쓰세요. 첫 차이는 M·Y·일치 중 하나로 기록합니다.</p>
+<p><b>P</b>　A → G1(NOT) → M,　M과 B → G2(AND) → Y<br><b>Q</b>　A와 B → G1(AND) → M,　M → G2(NOT) → Y</p><p>각 칸에는 중간선 M과 최종 출력 Y를 순서대로 쓰세요. 첫 차이는 M·Y·일치 중 하나로 기록합니다.</p>
 <table class="grid-cells"><caption>같은 입력에서 두 회로 비교</caption><thead><tr><th>입력 AB</th><th>P 첫 예상 MY</th><th>P 실행 MY</th><th>첫 차이</th><th>Q 실행 MY</th></tr></thead><tbody>
 <tr><th>00</th><td></td><td></td><td></td><td></td></tr>
 <tr><th>01</th><td></td><td></td><td></td><td></td></tr>
@@ -34,7 +34,7 @@
 <label for="lines">입력에서 출력까지<small>회로 P에서 G1의 입력과 출력, G2의 두 입력과 출력을 A·B·M·Y 이름으로 설명하세요. 예상과 실행이 다르면 처음 다른 선을, 모두 같으면 검산한 행을 쓰세요.</small></label><textarea id="lines" name="lines" data-label="입력에서 출력까지" maxlength="240" required></textarea>
 <label for="paths">회로 P·Q의 경로 비교<small>같은 입력에서 Y는 같지만 M이 달랐던 행 하나를 고르세요. 두 회로의 M과 Y, 게이트 순서를 적으세요.</small></label><textarea id="paths" name="paths" data-label="회로 P·Q의 경로 비교" maxlength="240" required></textarea>
 <label for="repairnote">반전 누락과 수정 근거<small>복사 도면에서 처음 어긋난 게이트를 짚으세요. 선택한 같은 입력의 수정 전·후 M과 Y를 써서 정본과 다시 비교하세요.</small></label><textarea id="repairnote" name="repairnote" data-label="반전 누락과 수정 근거" maxlength="240" required></textarea>
-<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>예측·실행 비교 논리도 · 작성본</h2><p></p><dl></dl></section></main><script src="logic-weeks.js"></script><script src="logic-weeks-view.js"></script>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>예측·실행 비교 논리도 · 작성본</h2><p></p><dl></dl></section></main><script src="logic-weeks.js?v=20261216-logic"></script><script src="logic-weeks-view.js?v=20261216-logic"></script>
 <script>
 
 
@@ -51,7 +51,9 @@ function show(index){
 document.getElementById('previous').onclick=()=>show(current-1);
 document.getElementById('next').onclick=()=>show(current+1);
 const requestedSlide=new URLSearchParams(location.search).get('source-slide');
-const firstSlide=requestedSlide ? slides.findIndex(s=>s.dataset.sourceSlide===requestedSlide) : 0;
+const selectedWeek=Number(new URLSearchParams(location.search).get('w'));
+const firstSlide=requestedSlide ? slides.findIndex(s=>s.dataset.sourceSlide===requestedSlide) :
+  slides.findIndex(s=>s.dataset.sourceSlide.endsWith('-'+selectedWeek));
 show(Math.max(0,firstSlide));
 document.documentElement.classList.remove('logic-opening');
 
@@ -172,4 +174,4 @@ form.onsubmit=e=>{
 };
 </script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
 <script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script><script src="https://hongyul67-cpu.github.io/links/slide-activity.js" defer></script>
-<script src="module-materials.js" defer></script></body></html>
+<script src="module-materials.js?v=20261216-logic" defer></script></body></html>

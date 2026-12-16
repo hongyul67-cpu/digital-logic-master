@@ -21,16 +21,16 @@
     url.hash = 'slides';
     const sources = [...slide.children].filter(x => !['H3','NAV','SCRIPT'].includes(x.tagName));
     const paragraphs = [...slide.querySelectorAll(':scope > p')].map(x => x.textContent.trim());
-    const prompt = slide.querySelector('.prompt')?.textContent.replace(/^함께 생각하기\s*/, '').trim()
+    const prompt = slide.querySelector('.prompt')?.textContent.replace(/^(?:같이 복습하자|함께 생각하기)\s*/, '').trim()
       || paragraphs.at(-1);
     if (!prompt) continue;
     const stamp = String(week).padStart(2,'0');
     const items = [
       {label:'기존 ' + week + '주 유인물',url:new URL('handout/w'+stamp+'.html',location.href).href},
       {label:'보충 유인물 · 모듈 ' + moduleNumber,url:new URL('handout/m'+moduleNumber+'-plus.html', location.href).href},
-      {label:'다른 사례로 적용 · 짝 실습',url:new URL('handout/class-w'+stamp+'.html#practice',location.href).href}
+      {label:'응용 · 짝 실습',url:new URL('handout/class-w'+stamp+'.html#practice',location.href).href}
     ];
-    const demo = slide.classList.contains('wk');
+    const demo = key.includes('-demo-');
     if (window.SlideActivity.mount({title,source:sources,questions:[prompt, demo?'원자료 또는 예제에서 대조한 행과 확인한 기호나 값을 적으세요.':'짝이 다시 확인할 수 있도록 이 장에서 사용한 신호, 입력 조합 또는 근거 문장을 적으세요.'],
       url:url.href,key:'digital-logic/'+key,current:index===targetIndex,items,anchor:slide,where:'beforeend'})) break;
   }

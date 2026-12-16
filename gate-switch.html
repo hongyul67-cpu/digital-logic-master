@@ -6,7 +6,7 @@
 <body><main><header><a href="index.html">디지털논리회로 홈</a>　<a href="circuit-trace.html">3~5차시 · 복합 회로의 출력을 예측하고 수정하기</a><p class="course">디지털 논리 회로 · 기존 1~2차시 · 학기 1~5주</p><h1>스위치 조합으로 논리 게이트 구별하기</h1><p>포장 작업대의 두 신호를 바꿔 표시등의 출력을 관찰하세요. 실험한 진리표로 이름이 가려진 게이트를 판별합니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#experiment">스위치 실험</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header><section id="slides"><h2>설명 슬라이드</h2>
 <article class="slide"><h3>1차시 · 스위치의 두 상태</h3><p>포장 작업대의 입력 A를 열림 0, 닫힘 1로 약속합니다. 출력등 Y는 꺼짐 0, 켜짐 1입니다. NOT(반전)은 한 입력을 뒤집습니다. A를 닫기 전과 후에 Y가 어떻게 바뀌는지 읽으세요.</p></article>
 <article class="slide"><h3>1차시 · 두 신호가 모두 필요할 때</h3><p>부품 두 개가 모두 도착했을 때만 준비등이 켜지는 모형입니다. AND(논리곱)는 두 입력이 모두 1일 때 1입니다. A를 고정하고 B를 0, 1로 바꾼 뒤 A를 바꾸면 네 가지 조합을 빠짐없이 만들 수 있습니다.</p></article>
-<article class="slide"><h3>2차시 · 둘 중 어느 쪽이든 도착하면</h3><p>두 자재함 중 하나라도 비면 알림등이 켜지는 모형에서 OR(논리합)를 사용합니다. 같은 00·01·10·11 순서로 스위치를 넣고, AND와 비교할 때 달라지는 행만 동그라미 치세요.</p></article>
+<article class="slide"><h3>2차시 · 두 자재함 중 하나라도 비면</h3><p>두 자재함 중 하나라도 비면 알림등이 켜지는 모형에서 OR(논리합)를 사용합니다. 같은 00·01·10·11 순서로 스위치를 넣고, AND와 비교할 때 달라지는 행만 동그라미 치세요.</p></article>
 <article class="slide"><h3>2차시 · 정확히 한쪽만 켜질 때</h3><p>좌·우 중 한 방향만 선택했을 때 켜지는 모형입니다. XOR(배타적 논리합)는 두 입력이 다를 때만 1입니다. OR와 XOR가 한 신호만 켜진 경우에 같은 결과를 내면 어느 조합을 더 시험해야 하나요?</p></article>
 <article class="slide"><h3>2차시 · 숨은 게이트 판별하기</h3><p>이름이 가려진 회로의 후보는 AND·OR·XOR입니다. 입력 한 쌍을 넣고 출력과 맞지 않는 후보를 지우세요. 후보가 둘 남으면 두 후보의 예상 출력이 갈리는 새 조합을 고릅니다. 마지막에 시험한 입력·출력과 제외 이유를 함께 기록하세요.</p></article>
 <div class="controls"><button type="button" id="previous">이전 장</button><span id="position" aria-live="polite"></span><button type="button" id="next">다음 장</button></div></section>
@@ -29,7 +29,7 @@
 <label for="notation">입력·출력 기호와 NOT<small>스위치 열림·닫힘, 표시등 꺼짐·켜짐을 0·1로 나타내고 NOT 두 결과를 설명하세요.</small></label><textarea id="notation" name="notation" data-label="입력·출력 기호와 NOT" maxlength="240" required></textarea>
 <label for="compare">AND·OR·XOR 비교<small>AND 예상과 관찰이 일치했는지 쓰세요. AND와 OR가 다른 두 행, OR와 XOR가 다른 한 행에서 각각 출력이 어떻게 달랐나요?</small></label><textarea id="compare" name="compare" data-label="AND·OR·XOR 비교" maxlength="240" required></textarea>
 <label for="mystery">숨은 게이트 판별<small>입력과 출력 두 쌍 이상을 들어 배제한 후보와 남긴 게이트를 설명하세요.</small></label><textarea id="mystery" name="mystery" data-label="숨은 게이트 판별" maxlength="240" required></textarea>
-<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>스위치 실험 진리표 · 작성본</h2><p></p><dl></dl></section></main><script src="logic-weeks.js"></script><script src="logic-weeks-view.js"></script>
+<button type="button" id="printFilled">작성본 A4 인쇄</button> <button type="submit">답안 파일 내려받기</button><p role="status" id="status"></p></form></section><section id="filled"><h2>스위치 실험 진리표 · 작성본</h2><p></p><dl></dl></section></main><script src="logic-weeks.js?v=20261216-logic"></script><script src="logic-weeks-view.js?v=20261216-logic"></script>
 <script>
 
 
@@ -45,7 +45,9 @@ function show(index){
 document.getElementById('previous').onclick=()=>show(current-1);
 document.getElementById('next').onclick=()=>show(current+1);
 const requestedSlide=new URLSearchParams(location.search).get('source-slide');
-const firstSlide=requestedSlide ? slides.findIndex(s=>s.dataset.sourceSlide===requestedSlide) : 0;
+const selectedWeek=Number(new URLSearchParams(location.search).get('w'));
+const firstSlide=requestedSlide ? slides.findIndex(s=>s.dataset.sourceSlide===requestedSlide) :
+  slides.findIndex(s=>s.dataset.sourceSlide.endsWith('-'+selectedWeek));
 show(Math.max(0,firstSlide));
 document.documentElement.classList.remove('logic-opening');
 const gates=['AND','OR','XOR','숨은 게이트'];
@@ -91,6 +93,13 @@ document.getElementById('observe').onclick=()=>{
   const output=kind==='NOT'?1-a:kind==='AND'?a*b:kind==='OR'?Math.max(a,b):Number(a!==b);
   entries.get(kind).set(bits,output);showTrace();
   lamp.textContent=kind+' 입력 '+bits+' → 출력 Y = '+output+' · '+(output?'표시등 켜짐':'표시등 꺼짐');
+  if(kind==='숨은 게이트') {
+    const remaining=['AND','OR','XOR'].filter(g=>[...entries.get(kind)].every(([input,y])=>{
+      const [x,z]=Array.from(input,Number);
+      return (g==='AND'?x*z:g==='OR'?Math.max(x,z):Number(x!==z))===y;
+    }));
+    lamp.textContent+=' · 남은 후보 '+remaining.length+'개. '+(remaining.length===1?'배제한 두 후보의 근거를 각각 짚으세요.':'남은 후보의 결과가 갈리는 입력을 더 시험하세요.');
+  }
 };
 drawControls();showTrace();
 function observationAnswers(){
@@ -149,4 +158,4 @@ form.onsubmit=e=>{
 };
 </script><script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
 <script src="https://hongyul67-cpu.github.io/links/lesson-nav.js" defer></script><script src="https://hongyul67-cpu.github.io/links/slide-activity.js" defer></script>
-<script src="module-materials.js" defer></script></body></html>
+<script src="module-materials.js?v=20261216-logic" defer></script></body></html>
