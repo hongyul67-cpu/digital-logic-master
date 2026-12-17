@@ -229,6 +229,27 @@ table.kmap td button.sel{outline:3px solid var(--pu);outline-offset:-3px}
   .gates figure{width:84px}
   svg.gs{width:78px;height:44px}
 }
+
+/* 게임 링크로 연 동안만 수업 메뉴를 도구로 접습니다. */
+@media screen {
+ html[data-play-tone]:not([data-play-extras]):has(#lesson-game-strip button:not([hidden])) #app:has(#view #gBack)>:is(p,details,.tabs,nav.card){display:none!important}
+ #view:has(#gBack){scroll-margin-top:72px}
+ #view #gBack{min-height:42px}
+ #view .card:has(#gBack) .muted{line-height:1.58}
+ #view .card:has(#gBack) .row{gap:8px}
+ #view :is(.opts,.gopts) button{min-height:46px;line-height:1.45;white-space:normal;overflow-wrap:anywhere}
+ #view :is(.opts,.gopts) button.correct{color:#12613d;background:#e5f8ed;border-color:#18784c;opacity:1}
+ #view :is(.opts,.gopts) button.wrong{color:#9c2828;background:#fff0ee;border-color:#cd554b;opacity:1}
+}
+
+#view .node select,#bout{font:inherit;font-size:14px;min-height:42px;min-width:0;border-radius:9px;background:#fff;border:1px solid #bbc9d9;color:#192a3d;padding:4px}
+#view .node{display:grid;grid-template-columns:25px minmax(0,1fr) minmax(47px,auto) minmax(47px,auto);gap:5px}
+#view .node select:disabled{color:#596678;background:#f3f6fa}
+#view #bnodes{margin-top:12px}
+#view .tw:has(.ycell) table{width:min(100%,420px)}
+#view td.ycell button{min-width:44px;min-height:42px}
+#view #kgl{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+@media(max-width:390px){#view .node{padding:7px 5px;gap:3px}#view .node select{font-size:13px;padding:2px}}
 </style>
 <style>
 /* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션·발문·퀴즈 글자에 그 장의 빈칸 답이 있으면 빈칸을 다 열 때까지 흐리게 가린다.
@@ -1088,7 +1109,7 @@ function gameBuild(v){
     nodes.forEach((nd,i)=>{
       const opts = ['A','B'].concat(nodes.slice(0,i).map((_,k)=>'N'+(k+1)));
       const row = el('<div class="node"><b>N'+(i+1)+'</b>'
-        + '<select class="bg"><option value="">— 사용 안 함</option>'
+        + '<select class="bg"><option value="">미사용</option>'
         + Object.keys(BGATES).map(g=>'<option value="'+g+'">'+g+'</option>').join('')+'</select>'
         + '<select class="ba">'+opts.map(o=>'<option value="'+o+'">'+o+'</option>').join('')+'</select>'
         + '<select class="bb">'+opts.map(o=>'<option value="'+o+'">'+o+'</option>').join('')+'</select>'
@@ -1154,6 +1175,8 @@ function gameBuild(v){
         nx.querySelector('button').onclick = ()=>{ st.i++; step(); };
         nodesBox.querySelectorAll('select').forEach(s=>s.disabled=true);
         outSelEl.disabled = true;
+      skip.hidden=true;
+      skip.style.display='none';
       } else if(!cleared){
         tries++;
         const bad = cur.filter((x,r)=>x!==null && x!==tg.y[r]).length;
@@ -1260,7 +1283,7 @@ function gameKmap(v){
 
     const tbl = c.querySelector('#kmt');
     function draw(){
-      let h = '<thead><tr><th>AB \\ CD</th>'+GCOL.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>';
+      let h = '<thead><tr><th>AB / CD</th>'+GCOL.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>';
       for(let r=0;r<4;r++){
         h += '<tr><th>'+GCOL[r]+'</th>';
         for(let col=0;col<4;col++){
@@ -1278,7 +1301,7 @@ function gameKmap(v){
       }
       tbl.innerHTML = h + '</tbody>';
       tbl.querySelectorAll('button').forEach(b=>{
-        b.onclick = ()=>{ if(!done) hit(+b.dataset.i); };
+        b.disabled=done; b.onclick = ()=>{ if(!done) hit(+b.dataset.i); };
       });
       const gl = c.querySelector('#kgl');
       gl.innerHTML = groups.length
@@ -1307,7 +1330,12 @@ function gameKmap(v){
         msg.innerHTML = '<b style="color:var(--warn)">더 크게 묶을 수 있습니다.</b> 가능한 한 큰 단위로 묶어야 최대로 간소화됩니다.';
         draw(); return;
       }
-      groups.push(g);
+      const cells = new Set(kmapCells(r1,rs,c1,cs));
+    if(groups.some(old=>old.rs*old.cs===cells.size && kmapCells(old.r0,old.rs,old.c0,old.cs).every(x=>cells.has(x)))){
+      msg.textContent='이미 묶은 영역입니다. 다른 1을 포함하는 묶음을 찾아보세요.';
+      draw(); return;
+    }
+    groups.push(g);
       msg.innerHTML = '묶었습니다 → <b>'+kTerm(g)+'</b>';
       try{ if(window.FX && FX.burst) FX.burst(tbl); }catch(e){}
       draw();
@@ -1324,7 +1352,9 @@ function gameKmap(v){
       if(miss.length){ msg.innerHTML='<b style="color:var(--no)">아직 묶이지 않은 1이 '+miss.length+'칸 남았습니다.</b>'; return; }
       done = true;
       st.right++;
-      const f = groups.map(kTerm).join(' + ');
+      c.querySelector('#kDone').disabled=true;
+    c.querySelector('#kUndo').disabled=true;
+    const f = groups.map(kTerm).join(' + ');
       msg.innerHTML = '<b style="color:var(--ok)">모두 묶었습니다!</b><br>Y = <b style="font-size:17px">'+f+'</b>'
         + '<div class="muted" style="margin-top:6px">묶음 안에서 변하지 않는 변수만 남기고, 묶음끼리는 논리합으로 잇습니다.</div>';
       try{ if(window.FX) FX.punch && FX.punch(tbl); }catch(e){}
@@ -1458,7 +1488,7 @@ function gameSpeed(v){
     const pct = st.total ? Math.round(st.right/st.total*100) : 0;
     const w = st.wrong.slice(0,8);
     if(st.wrong.length>8) w.push('… 그 밖 '+(st.wrong.length-8)+'개');
-    gameFinish(v, gm, pct, st.right, Math.max(st.total,1), LIMIT, w,
+    gameFinish(v, gm, pct, st.right, st.total, LIMIT, w,
       ['디지털논리회로 진수 변환 '+st.right+'개 정답 · 최고 '+st.best+'연속']);
   }
 }
