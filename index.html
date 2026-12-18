@@ -802,7 +802,7 @@ function gameHead(v, gm, extraHtml){
   $('#gBack').onclick = ()=>{ if(tick){clearInterval(tick);tick=null;} render('game'); };
   return c;
 }
-function gameFinish(v, gm, pct, right, total, sec, wrongList, extra){
+function gameFinish(v, gm, pct, right, total, sec, wrongList, extra, review){
   if(ST.best[gm.id]==null || pct>ST.best[gm.id]){ ST.best[gm.id]=pct; save(); }
   v.innerHTML='';
   gameHead(v, gm);
@@ -811,7 +811,25 @@ function gameFinish(v, gm, pct, right, total, sec, wrongList, extra){
     + '<div class="muted">'+total+'문제 중 '+right+'개 정답 · '+sec+'초</div>'
     + '<div id="rankBox" style="margin-top:12px"></div>'
     + '<div id="rSubmitAnchor" style="margin-top:12px"></div></div>'));
-  if(wrongList && wrongList.length){
+  if(review && review.length){
+    const box=el('<details class="card speed-review" style="min-width:0;overflow-wrap:anywhere"><summary style="cursor:pointer;padding:8px 0;font-weight:700">문제별 풀이</summary></details>');
+    box.querySelector('summary').textContent+=' · '+review.length+'문제 (오답 '+(total-right)+'개)';
+    const filter=el('<button type="button" class="btn" aria-pressed="false" style="margin:8px 0">틀린 문제만 보기</button>');
+    if(total>right)box.appendChild(filter);
+    const ordered=[];
+    review.forEach((r,i)=>{
+      const row=el('<div class="speed-detail" style="padding:12px 0;border-top:1px solid #8797ac55;line-height:1.65;white-space:pre-line"></div>');
+      row.textContent=(i+1)+'번 · '+(r.ok?'정답':'오답')+'  '+r.q+'\n내 선택 '+r.choice+'  /  정답 '+r.answer+'\n'+r.why;
+      box.appendChild(row);ordered.push(row);
+    });
+    filter.onclick=()=>{
+      const only=filter.getAttribute('aria-pressed')!=='true';
+      filter.setAttribute('aria-pressed',String(only));
+      filter.textContent=only?'전체 문제 보기':'틀린 문제만 보기';
+      ordered.forEach((row,i)=>row.hidden=only && review[i].ok);
+    };
+    v.appendChild(box);
+  } else if(wrongList && wrongList.length){
     v.appendChild(el('<div class="card"><h3>📕 놓친 것</h3><div class="muted">'
       + wrongList.map(w=>'· '+w).join('<br>') + '</div></div>'));
   }
@@ -1425,14 +1443,53 @@ function spdDistract(ans, kind){
     }
     if(d !== ans && d !== '') out.add(d);
   }
-  /* 만들다 못 만들면 뒤에 자리를 붙여 채웁니다.
+  /* 추첨이 겹치면 서로 다른 값을 순서대로 채웁니다.
      예전에 후보 두 개만 돌려주는 코드로 while 이 영원히 돌던 자리입니다. */
-  let g = 0;
-  while(out.size < 3 && g < 40){ out.add(ans + toBin(g++, 2)); }
+  if(out.size<3 && kind==='bits'){
+    for(let i=0;i<ans.length && out.size<3;i++) if(ans[i]!==' ')out.add(ans.slice(0,i)+(ans[i]==='0'?'1':'0')+ans.slice(i+1));
+  }
+  for(let g=1;out.size<3;g++){
+    const base=kind==='hex'?16:kind==='oct'?8:10;
+    out.add((parseInt(ans,base)+g).toString(base).toUpperCase());
+  }
   return [...out].slice(0,3);
 }
 
+function speedReason(type, item){
+  const raw = item.q.match(/<b>([^<]+)<\/b>/)[1].replace(/[()₂₁₆]/g,'');
+  const answer = item.a;
+  function sum(text, base){
+    return Array.from(text).reverse().map((d,i)=>[parseInt(d,base),Math.pow(base,i)])
+      .filter(pair=>pair[0]).reverse().map(([digit,place])=>digit+'×'+place).join(' + ') || '0';
+  }
+  if(type===0 || type===2){
+    const base=type===0?2:16;
+    return '자릿값을 더해 확인하세요. '+sum(answer,base)+' = '+raw+' (10진수).';
+  }
+  if(type===1 || type===3){
+    const base=type===1?2:16;
+    return '오른쪽부터 '+base+'의 거듭제곱을 곱해 더합니다. '+sum(raw,base)+' = '+answer+'.';
+  }
+  if(type===4 || type===5){
+    const width=type===4?3:4, bits=raw.padStart(Math.ceil(raw.length/width)*width,'0');
+    const groups=[];
+    for(let i=0;i<bits.length;i+=width) groups.push(bits.slice(i,i+width)+' → '+answer[i/width]);
+    return '오른쪽에서 '+width+'비트씩 묶습니다. '+groups.join(', ')+'.';
+  }
+  if(type===6)return '여섯 자리에서 0과 1을 모두 맞바꿉니다. '+raw+' → '+answer+'.';
+  if(type===7)return '비트를 모두 반전한 뒤 1을 더합니다. '+onesComp(raw)+' + 1 = '+answer+'.';
+  if(type===8 || type===9){
+    return (type===8?'각 자리 숫자를 따로 4비트로 씁니다. ':'각 자리 숫자에 3을 더한 뒤 각각 4비트로 씁니다. ')+
+      Array.from(raw).map((d,i)=>d+(type===9?' + 3 = '+(+d+3):'')+' → '+answer.split(' ')[i]).join(', ')+'.';
+  }
+  const work=[raw[0]];
+  for(let i=1;i<raw.length;i++) work.push((type===10?raw[i-1]:answer[i-1])+'⊕'+raw[i]+'='+answer[i]);
+  return '맨 앞 비트는 그대로 둡니다. '+(type===10?'원래 입력의 이웃한 두 비트':'직전 결과와 다음 입력')+
+    '가 다르면 1, 같으면 0입니다. '+work.join(', ')+'.';
+}
+
 function gameSpeed(v){
+  const review=[];
   const gm = GAMES[3];
   const LIMIT = 60;
   const st = { right:0, total:0, combo:0, best:0, left:LIMIT, wrong:[] };
@@ -1457,7 +1514,7 @@ function gameSpeed(v){
   next();
 
   function next(){
-    const g = SPDQ[ri(SPDQ.length)]();
+    const type = ri(SPDQ.length), g = SPDQ[type]();
     const opts = shuffle([g.a].concat(spdDistract(g.a, g.k)));
     $$('#sQ').innerHTML = g.q;
     const box = $$('#sO'); box.innerHTML='';
@@ -1466,6 +1523,7 @@ function gameSpeed(v){
       b.onclick = ()=>{
         if(st.left<=0) return;
         st.total++;
+        review.push({q:g.q.replace(/<[^>]+>/g,''), choice:o, answer:g.a, ok:o===g.a, why:speedReason(type,g)});
         if(o===g.a){
           st.right++; st.combo++; st.best=Math.max(st.best,st.combo);
           try{ if(window.FX) FX.ok(b); }catch(e){}
@@ -1489,7 +1547,7 @@ function gameSpeed(v){
     const w = st.wrong.slice(0,8);
     if(st.wrong.length>8) w.push('… 그 밖 '+(st.wrong.length-8)+'개');
     gameFinish(v, gm, pct, st.right, st.total, LIMIT, w,
-      ['디지털논리회로 진수 변환 '+st.right+'개 정답 · 최고 '+st.best+'연속']);
+      ['디지털논리회로 진수 변환 '+st.right+'개 정답 · 최고 '+st.best+'연속'], review);
   }
 }
 
